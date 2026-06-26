@@ -1,12 +1,61 @@
 -- PRAN platform schema for static HTML + PHP + MySQL shared hosting.
--- Additive to the existing production `ngos` table unless noted.
 
--- Existing production ngos table additions required by VA-1/VA-5/VA-9.
--- Run these once after confirming the columns are not already present.
-ALTER TABLE ngos ADD COLUMN user_id INT NULL;
-ALTER TABLE ngos ADD COLUMN kyc_status ENUM('PENDING','UNDER_REVIEW','APPROVED','REJECTED') DEFAULT 'PENDING';
-ALTER TABLE ngos ADD COLUMN kyc_reviewed_by INT NULL;
-ALTER TABLE ngos ADD COLUMN kyc_reviewed_at TIMESTAMP NULL;
+CREATE TABLE IF NOT EXISTS ngos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NULL,
+  ngo_name VARCHAR(255) NOT NULL,
+  registration_type VARCHAR(100),
+  other_registration_type VARCHAR(255),
+  registration_number VARCHAR(100),
+  registration_date DATE,
+  ngo_pan VARCHAR(10),
+  darpan_id VARCHAR(100),
+  website VARCHAR(255),
+  registered_address TEXT,
+  city VARCHAR(100),
+  state VARCHAR(100),
+  pincode VARCHAR(10),
+  org_email VARCHAR(255),
+  org_phone VARCHAR(20),
+  authorized_person VARCHAR(255),
+  designation VARCHAR(150),
+  gender VARCHAR(50),
+  person_email VARCHAR(255),
+  person_phone VARCHAR(20),
+  work_areas TEXT,
+  other_work_area TEXT,
+  operational_regions TEXT,
+  num_operational_states INT,
+  operational_states_names TEXT,
+  ongoing_projects INT,
+  establishment_year INT,
+  team_members INT,
+  project_category VARCHAR(100),
+  certificate_12a VARCHAR(20),
+  certificate_80g VARCHAR(20),
+  fcra_number VARCHAR(100),
+  annual_turnover DECIMAL(15,2),
+  bank_name VARCHAR(255),
+  account_number VARCHAR(100),
+  ifsc_code VARCHAR(20),
+  gst_number VARCHAR(20),
+  vision_mission TEXT,
+  achievements TEXT,
+  terms_consent BOOLEAN DEFAULT FALSE,
+  id_proof VARCHAR(500),
+  registration_certificate VARCHAR(500),
+  pan_card_file VARCHAR(500),
+  address_proof VARCHAR(500),
+  authorization_letter VARCHAR(500),
+  fcra_certificate VARCHAR(500),
+  audited_report VARCHAR(500),
+  kyc_status ENUM('PENDING','UNDER_REVIEW','APPROVED','REJECTED') DEFAULT 'PENDING',
+  kyc_reviewed_by INT NULL,
+  kyc_reviewed_at TIMESTAMP NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_ngos_user_id (user_id),
+  INDEX idx_ngos_kyc_status (kyc_status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
