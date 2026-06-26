@@ -2287,6 +2287,43 @@ nav .brand-text {
     letter-spacing: -0.045em !important;
 }
 
+        .pathway-grid {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
+        .compliance-card {
+            background:
+                linear-gradient(145deg, rgba(248,250,252,0.98), rgba(255,255,255,0.9)),
+                radial-gradient(circle at 88% 10%, rgba(20,83,45,0.12), transparent 34%);
+            color: var(--dark-green);
+            border: 1px solid rgba(255,255,255,0.5);
+            box-shadow: 0 30px 80px -36px rgba(0,0,0,0.32);
+        }
+
+        .compliance-card .path-description {
+            color: #334155;
+        }
+
+        .compliance-card .path-chip {
+            color: #14532d;
+            background: rgba(15,23,42,0.05);
+            border: 1px solid rgba(20,83,45,0.12);
+        }
+
+        .compliance-card .path-card-footer {
+            border-color: rgba(20,83,45,0.14);
+        }
+
+        .compliance-card .path-arrow {
+            background: #14532D;
+            color: #fff;
+        }
+
+        @media (max-width: 1100px) {
+            .pathway-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 <body>
@@ -2325,11 +2362,12 @@ nav .brand-text {
   <span></span>
 </button>
         <ul class="nav-links" id="nav-links">
-            <li><a href="#participants" class="nav-link">About</a></li>
+            <li><a href="Marketplace.php" class="nav-link">Marketplace</a></li>
+            <li><a href="Compliance.html" class="nav-link">Compliance</a></li>
             <li><a href="#how-section" class="nav-link">How It Works</a></li>
-            <li><a href="#section12" class="nav-link">Insights</a></li>
              <li><a href="#contact" class="nav-link">Contact us</a></li>
-            <li><a href="Marketplace.php" class="btn-green">Go To Marketplace →</a></li>
+            <li><a href="RTN/Login.html?role=admin" class="nav-link">Admin Login</a></li>
+            <li><a href="Marketplace.php#voluntary-workflow" class="btn-green">Voluntary Marketplace →</a></li>
         </ul>
     </nav>
 
@@ -2468,19 +2506,18 @@ nav .brand-text {
 
         <div class="container pathway-container">
             <div class="pathway-header">
-                <h2 class="pathway-title" aria-label="Are You a Buyer or Seller?">
-                    <span class="title-word">Are You a</span>
-                    <span class="title-choice title-buyer">Buyer</span>
-                    <span class="title-word">or</span>
-                    <span class="title-choice title-seller">Seller?</span>
+                <h2 class="pathway-title" aria-label="Choose Your PRAN Workflow">
+                    <span class="title-word">Choose Your</span>
+                    <span class="title-choice title-buyer">PRΛN</span>
+                    <span class="title-word">Workflow</span>
                 </h2>
                 <p class="txt-lead">
-                    PRΛN connects verified sustainability project owners with companies looking for credible carbon credits.
+                    Voluntary carbon buyers and sellers now start in Marketplace. CCTS, documents, reporting services, and facilitation stay inside Compliance.
                 </p>
             </div>
 
             <div class="pathway-grid">
-                <a href="MainPage.html" class="path-card seller-card">
+                <a href="Marketplace.php#voluntary-workflow" class="path-card seller-card">
                     <span class="path-ghost-number">01</span>
                     <div class="path-card-top">
                         <div>
@@ -2493,7 +2530,7 @@ nav .brand-text {
                             </svg>
                         </div>
                     </div>
-                    <p class="path-description">NGOs, institutions, municipal bodies, and communities can register projects, submit evidence, and prepare verified climate action for carbon-credit opportunities.</p>
+                    <p class="path-description">NGOs, institutions, municipal bodies, and communities can register projects, submit evidence, and prepare voluntary carbon-credit opportunities.</p>
                     <div class="path-chip-row">
                         <span class="path-chip">NGO</span>
                         <span class="path-chip">Municipal Corporation</span>
@@ -2503,14 +2540,14 @@ nav .brand-text {
                         <span class="path-chip">Local Bodies</span>
                     </div>
                     <div class="path-card-footer">
-                        <span class="path-card-cta">Register as Seller</span>
+                        <span class="path-card-cta">Open Seller Workflow</span>
                         <span class="path-arrow">→</span>
                     </div>
                 </a>
 
 
 
-                <a href="MainPage.html" class="path-card buyer-card">
+                <a href="Marketplace.php#voluntary-workflow" class="path-card buyer-card">
                     <span class="path-ghost-number">02</span>
                     <div class="path-card-top">
                         <div>
@@ -2524,7 +2561,7 @@ nav .brand-text {
                             </svg>
                         </div>
                     </div>
-                    <p class="path-description">Companies and ESG teams can discover credible climate projects, review verified impact, and purchase credits aligned with net-zero goals.</p>
+                    <p class="path-description">Companies and ESG teams can discover credible voluntary climate projects, register as buyers, and request credit purchases.</p>
                     <div class="path-chip-row">
                         <span class="path-chip">Companies</span>
                         <span class="path-chip">MNCs</span>
@@ -2533,7 +2570,35 @@ nav .brand-text {
                         <span class="path-chip">Net-Zero Buyers</span>
                     </div>
                     <div class="path-card-footer">
-                        <span class="path-card-cta">Register as Buyer</span>
+                        <span class="path-card-cta">Open Buyer Workflow</span>
+                        <span class="path-arrow">→</span>
+                    </div>
+                </a>
+
+                <a href="Compliance.html#compliance-workflow" class="path-card compliance-card">
+                    <span class="path-ghost-number">03</span>
+                    <div class="path-card-top">
+                        <div>
+                            <span class="path-label">For Compliance</span>
+                            <h3>Manage CCTS documents and compliance requests.</h3>
+                        </div>
+                        <div class="path-card-icon">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 11l3 3L22 4"/>
+                                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="path-description">Obligated or preparing entities can register, upload KYC and BRSR/ESG/emissions files, request services, and ask for facilitation.</p>
+                    <div class="path-chip-row">
+                        <span class="path-chip">CCTS</span>
+                        <span class="path-chip">BRSR</span>
+                        <span class="path-chip">ESG</span>
+                        <span class="path-chip">CBAM</span>
+                        <span class="path-chip">Trade Facilitation</span>
+                    </div>
+                    <div class="path-card-footer">
+                        <span class="path-card-cta">Open Compliance</span>
                         <span class="path-arrow">→</span>
                     </div>
                 </a>
@@ -2721,16 +2786,17 @@ nav .brand-text {
   </div>
             <div>
                 <h5>Platform Infrastructure</h5>
-                <a class="footer-link footer-link-disabled" aria-disabled="true" class="footer-link">Project Registry</a>
-                <a class="footer-link footer-link-disabled" aria-disabled="true" class="footer-link">Indian Carbon Market</a>
-                <a class="footer-link footer-link-disabled" aria-disabled="true" class="footer-link">Verification Standards</a>
-                <a href="Marketplace.php" class="footer-link">Buyer Marketplace</a>
+                <a href="Marketplace.php#projects" class="footer-link">Project Registry</a>
+                <a href="Compliance.html#compliance-workflow" class="footer-link">Indian Carbon Market</a>
+                <a href="Marketplace.php#voluntary-workflow" class="footer-link">Voluntary Marketplace</a>
+                <a href="RTN/CBR.html" class="footer-link">Buyer Registration</a>
             </div>
             <div>
                 <h5>Legal & Compliance</h5>
                 <a class="footer-link footer-link-disabled" aria-disabled="true" class="footer-link">Terms of Service</a>
                 <a class="footer-link footer-link-disabled" aria-disabled="true" class="footer-link">Privacy Policy</a>
                 <a href="Compliance.html" class="footer-link">Compliance Framework</a>
+                <a href="RTN/Login.html?role=admin" class="footer-link">Admin Login</a>
             </div>
         </div>
 
@@ -2806,6 +2872,7 @@ if (mobileMenuBtn && navLinks) {
            GSAP NEXT-LEVEL ANIMATIONS
            ========================================= */
         gsap.registerPlugin(ScrollTrigger);
+        const hasNode = (selector) => Boolean(document.querySelector(selector));
 
         // Utility: Split Text into chars for staggering
         document.querySelectorAll('.split-text').forEach(el => {
@@ -2906,18 +2973,20 @@ if (mobileMenuBtn && navLinks) {
             ease: "power3.out"
         });
 
-        gsap.from(".tree-branch", {
-            scrollTrigger: {
-                trigger: ".premium-tree-card",
-                start: "top 74%"
-            },
-            opacity: 0,
-            scale: 0.92,
-            transformOrigin: "center bottom",
-            duration: 0.8,
-            stagger: 0.04,
-            ease: "power2.out"
-        });
+        if (hasNode(".tree-branch")) {
+            gsap.from(".tree-branch", {
+                scrollTrigger: {
+                    trigger: ".premium-tree-card",
+                    start: "top 74%"
+                },
+                opacity: 0,
+                scale: 0.92,
+                transformOrigin: "center bottom",
+                duration: 0.8,
+                stagger: 0.04,
+                ease: "power2.out"
+            });
+        }
 
         gsap.from(".tree-leaf", {
             scrollTrigger: {
@@ -2969,16 +3038,18 @@ if (mobileMenuBtn && navLinks) {
             ease: "power4.out"
         });
 
-        gsap.from(".pathway-connector", {
-            scrollTrigger: {
-                trigger: ".pathway-grid",
-                start: "top 72%"
-            },
-            scale: 0.4,
-            opacity: 0,
-            duration: 0.8,
-            ease: "back.out(1.7)"
-        });
+        if (hasNode(".pathway-connector")) {
+            gsap.from(".pathway-connector", {
+                scrollTrigger: {
+                    trigger: ".pathway-grid",
+                    start: "top 72%"
+                },
+                scale: 0.4,
+                opacity: 0,
+                duration: 0.8,
+                ease: "back.out(1.7)"
+            });
+        }
 
         gsap.from(".path-chip", {
             scrollTrigger: {
@@ -2993,14 +3064,16 @@ if (mobileMenuBtn && navLinks) {
         });
 
         // -- 5. ECOSYSTEM SVG LINE DRAWING & NODE REVEAL --
-        const ecoTl = gsap.timeline({
-            scrollTrigger: {
-                trigger: "#network-trigger",
-                start: "top 60%",
-            }
-        });
-        ecoTl.to(".node-satellite", { scale: 1, opacity: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)" })
-             .to(".line-path", { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut", stagger: 0.1 }, "-=0.5");
+        if (hasNode("#network-trigger") && hasNode(".node-satellite") && hasNode(".line-path")) {
+            const ecoTl = gsap.timeline({
+                scrollTrigger: {
+                    trigger: "#network-trigger",
+                    start: "top 60%",
+                }
+            });
+            ecoTl.to(".node-satellite", { scale: 1, opacity: 1, duration: 0.8, stagger: 0.1, ease: "back.out(1.5)" })
+                 .to(".line-path", { strokeDashoffset: 0, duration: 1.5, ease: "power2.inOut", stagger: 0.1 }, "-=0.5");
+        }
 
         // -- 6. STICKY PROCESS HIGHLIGHTING --
         gsap.utils.toArray(".step-item").forEach((step, i) => {
@@ -3013,19 +3086,21 @@ if (mobileMenuBtn && navLinks) {
         });
 
         // -- 7. 3D IMPACT CARDS REVEAL --
-        gsap.to(".impact-card", {
-            scrollTrigger: {
-                trigger: "#impact-trigger",
-                start: "top 75%"
-            },
-            opacity: 1,
-            rotationX: 0,
-            y: 0,
-            duration: 1,
-            stagger: 0.2,
-            ease: "power3.out",
-            startAt: { opacity: 0, rotationX: -15, y: 100 }
-        });
+        if (hasNode("#impact-trigger") && hasNode(".impact-card")) {
+            gsap.to(".impact-card", {
+                scrollTrigger: {
+                    trigger: "#impact-trigger",
+                    start: "top 75%"
+                },
+                opacity: 1,
+                rotationX: 0,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out",
+                startAt: { opacity: 0, rotationX: -15, y: 100 }
+            });
+        }
 
         // -- 8. GIANT FOOTER PARALLAX --
         gsap.to(".giant-pran", {

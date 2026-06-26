@@ -306,6 +306,41 @@
       background: var(--col-accent);
     }
 
+    .workflow-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .workflow-shortcut {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(22, 163, 74, 0.14);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--col-body);
+      transition: var(--transition);
+    }
+
+    .workflow-shortcut:hover {
+      transform: translateY(-2px);
+      border-color: rgba(22, 163, 74, 0.4);
+      background: #fff;
+    }
+
+    .workflow-shortcut strong {
+      display: block;
+      color: var(--col-primary);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .workflow-shortcut span {
+      display: block;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
     .glass-card {
       position: relative;
       background: var(--glass-surface);
@@ -488,6 +523,10 @@
 
       .content-stream {
         padding: 40px 24px;
+      }
+
+      .workflow-shortcuts {
+        grid-template-columns: 1fr;
       }
 
       .footer-grid {
@@ -1243,7 +1282,9 @@ nav .brand-text {
     <div class="nav-right">
       <ul class="nav-items">
         <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="#" class="nav-link">About</a></li>
+        <li><a href="Marketplace.php" class="nav-link">Marketplace</a></li>
+        <li><a href="Compliance.html" class="nav-link">Compliance</a></li>
+        <li><a href="RTN/Login.html?role=admin" class="nav-link">Admin</a></li>
       </ul>
       <a href="RTN/Login.html" class="btn-login">Login</a>
     </div>
@@ -1266,15 +1307,25 @@ nav .brand-text {
           <span class="highlight-text">Regenerative Economy.</span>
         </h1>
         <p class="brand-sub">
-          PRΛN connects verified ground data with global capital.
-          Select your entity type to access the immutable ledger.
+          Select a voluntary marketplace registration type. Compliance entities should use the separate Compliance section.
         </p>
       </div>
     </aside>
 
     <!-- RIGHT CONTENT -->
     <section class="content-stream" id="roles">
-      <span class="section-label">Select Registration Type</span>
+      <span class="section-label">Voluntary Registration Types</span>
+
+      <div class="workflow-shortcuts" aria-label="Workflow shortcuts">
+        <a class="workflow-shortcut" href="Marketplace.php#voluntary-workflow">
+          <strong>Voluntary Marketplace</strong>
+          <span>Buyer, seller, project submission, and approved project listings.</span>
+        </a>
+        <a class="workflow-shortcut" href="Compliance.html#compliance-workflow">
+          <strong>Compliance Section</strong>
+          <span>CCTS entities, document uploads, service requests, and facilitation.</span>
+        </a>
+      </div>
 
       <article class="glass-card" onclick="window.location.href='RTN/NGOregister.html'">
         <div class="card-top">
@@ -1367,7 +1418,7 @@ nav .brand-text {
       </article>
 
       <div style="text-align: center; margin-top: 20px; font-weight: 500; color: var(--col-body);">
-        Already have an account? <a href="RTN/Login.html"
+        Already have an account? <a href="RTN/Login.html?role=voluntary"
           style="color: var(--col-accent); text-decoration: underline; text-decoration-color: rgba(22, 163, 74, 0.4);">Login
           here</a>
       </div>
@@ -1398,9 +1449,9 @@ nav .brand-text {
 
     <div class="footer-links-col">
       <h5 class="footer-heading">Platform Infrastructure</h5>
-      <a href="#" class="footer-link">Project Registry</a>
-      <a href="#" class="footer-link">Indian Carbon Market</a>
-      <a href="#" class="footer-link">Verification Standards</a>
+      <a href="Marketplace.php#voluntary-workflow" class="footer-link">Voluntary Workflow</a>
+      <a href="Marketplace.php#projects" class="footer-link">Approved Projects</a>
+      <a href="RTN/CBR.html" class="footer-link">Corporate Buyers</a>
       <a href="Marketplace.php" class="footer-link">Buyer Marketplace</a>
     </div>
 
@@ -1409,6 +1460,7 @@ nav .brand-text {
       <a href="#" class="footer-link">Terms of Service</a>
       <a href="#" class="footer-link">Privacy Policy</a>
       <a href="Compliance.html" class="footer-link">Compliance Framework</a>
+      <a href="RTN/Login.html?role=admin" class="footer-link">Admin Login</a>
     </div>
   </div>
 

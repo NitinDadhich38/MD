@@ -32,12 +32,17 @@
     .nav-links { display:flex; gap:28px; align-items:center; }
     .nav-links a { color: var(--text-body); text-decoration:none; font-weight:600; }
     .btn { display:inline-flex; justify-content:center; align-items:center; border-radius:999px; padding:13px 24px; background:var(--brand-primary); color:#fff !important; text-decoration:none; font-weight:700; border:0; }
+    .btn.secondary { background:#fff; color:var(--brand-primary) !important; border:1px solid rgba(20,83,45,0.16); }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
     .hero { min-height: calc(86vh - var(--nav-height)); display:grid; grid-template-columns: 1.05fr 0.95fr; gap:48px; align-items:center; width:min(1180px, calc(100% - 40px)); margin:0 auto; padding:70px 0 40px; }
     .eyebrow { display:inline-flex; color:var(--brand-primary); background:var(--brand-soft); border:1px solid rgba(34,197,94,0.18); border-radius:999px; padding:8px 12px; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.08em; font-weight:800; }
     h1 { font-family:var(--font-display); color:var(--text-heading); font-size:clamp(2.6rem, 6vw, 5.4rem); line-height:0.98; letter-spacing:0; margin:22px 0 22px; }
     .lead { font-size:1.1rem; line-height:1.75; max-width:680px; }
     .choice-band { background:#fff; border-top:1px solid var(--glass-border); border-bottom:1px solid var(--glass-border); padding:54px 0; }
-    .choice-grid { width:min(1180px, calc(100% - 40px)); margin:0 auto; display:grid; grid-template-columns:repeat(3, 1fr); gap:22px; }
+    .section-intro { width:min(1180px, calc(100% - 40px)); margin:0 auto 26px; display:flex; justify-content:space-between; gap:28px; align-items:flex-end; }
+    .section-intro h2 { font-family:var(--font-display); color:var(--text-heading); font-size:clamp(1.8rem, 4vw, 3rem); line-height:1.06; margin:12px 0 0; }
+    .section-intro p { max-width:470px; margin:0; line-height:1.65; }
+    .choice-grid { width:min(1180px, calc(100% - 40px)); margin:0 auto; display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:22px; }
     .card { background:#fff; border:1px solid rgba(20,83,45,0.1); border-radius:8px; padding:26px; box-shadow:var(--shadow-soft); min-height:230px; display:flex; flex-direction:column; }
     .card h2 { font-family:var(--font-display); color:var(--brand-primary); margin:0 0 12px; font-size:1.4rem; }
     .card p { line-height:1.65; margin:0 0 24px; }
@@ -46,10 +51,18 @@
     .steps { display:grid; grid-template-columns:repeat(4, 1fr); gap:18px; margin-top:22px; }
     .step { background:#fff; border:1px solid rgba(20,83,45,0.09); border-radius:8px; padding:20px; }
     .step strong { display:block; color:var(--brand-primary); margin-bottom:8px; font-family:var(--font-display); }
+    .access-strip { width:min(1180px, calc(100% - 40px)); margin:0 auto 72px; background:var(--brand-primary); color:#fff; border-radius:8px; padding:28px; display:flex; justify-content:space-between; gap:22px; align-items:center; }
+    .access-strip h2 { font-family:var(--font-display); margin:0 0 8px; font-size:1.55rem; }
+    .access-strip p { margin:0; color:rgba(255,255,255,0.82); }
+    .access-strip .btn { background:#fff; color:var(--brand-primary) !important; flex:0 0 auto; }
     @media (max-width:900px) {
-      .glass-nav { padding:0 24px; }
-      .nav-links { gap:14px; }
+      :root { --nav-height: 144px; }
+      .glass-nav { height:auto; min-height:var(--nav-height); padding:14px 24px; flex-direction:column; align-items:flex-start; justify-content:center; gap:10px; }
+      .nav-links { width:100%; gap:8px; flex-wrap:wrap; justify-content:flex-start; }
+      .nav-links a { font-size:0.86rem; }
+      .btn { padding:10px 14px; }
       .hero, .choice-grid, .steps { grid-template-columns:1fr; }
+      .section-intro, .access-strip { flex-direction:column; align-items:flex-start; }
     }
   </style>
 </head>
@@ -57,9 +70,10 @@
   <nav class="glass-nav">
     <a href="index.html" class="nav-logo"><span>PRΛN</span></a>
     <div class="nav-links">
-      <a href="MainPage.html">Register</a>
-      <a href="RTN/Login.html">Login</a>
-      <a class="btn" href="RTN/ComplianceEntity.html">Start</a>
+      <a href="Marketplace.php">Voluntary Marketplace</a>
+      <a href="#compliance-workflow">Compliance Workflow</a>
+      <a href="RTN/Login.html?role=compliance">Dashboard</a>
+      <a class="btn" href="RTN/Login.html?role=admin">Admin Login</a>
     </div>
   </nav>
 
@@ -69,16 +83,26 @@
         <span class="eyebrow">CCTS Compliance Infrastructure</span>
         <h1>Compliance Infrastructure</h1>
         <p class="lead">PRΛN helps obligated and preparing entities organize KYC, upload existing BRSR/ESG/emissions documents, request reporting support, and request exchange access facilitation after their compliance position has been reviewed.</p>
-        <a class="btn" href="RTN/ComplianceEntity.html">Register Compliance Entity</a>
+        <div class="hero-actions">
+          <a class="btn" href="RTN/ComplianceEntity.html">Register Compliance Entity</a>
+          <a class="btn secondary" href="Marketplace.php">Open Voluntary Marketplace</a>
+        </div>
       </div>
       <div class="card">
-        <h2>Your compliance position</h2>
+        <h2>Compliance stays here</h2>
         <p>Documents are captured securely, reviewed by the PRΛN team, and updated to your dashboard as a surplus, deficit, or balanced position. Automated calculations and direct exchange execution are future phases.</p>
-        <a class="btn" href="RTN/Login.html">Open Dashboard</a>
+        <a class="btn" href="RTN/Login.html?role=compliance">Open Dashboard</a>
       </div>
     </section>
 
-    <section class="choice-band">
+    <section class="choice-band" id="compliance-workflow">
+      <div class="section-intro">
+        <div>
+          <span class="eyebrow">Compliance Section</span>
+          <h2>CCTS, documents, services, and facilitation.</h2>
+        </div>
+        <p>This section holds compliance entity registration, KYC/document collection, ESG/BRSR/CBAM service requests, exchange-access facilitation, and admin compliance review.</p>
+      </div>
       <div class="choice-grid">
         <article class="card">
           <h2>I am CCTS-obligated</h2>
@@ -88,12 +112,17 @@
         <article class="card">
           <h2>I need reports</h2>
           <p>Use the services request flow for ESG reporting, BRSR reporting, CBAM alignment, or a related reporting need.</p>
-          <a class="btn" href="RTN/Login.html">Request Support</a>
+          <a class="btn" href="RTN/Login.html?role=compliance">Request Support</a>
         </article>
         <article class="card">
           <h2>I need exchange access</h2>
           <p>After PRΛN reviews your position, submit a request for trade facilitation through IEX, PXIL, or HPX access channels.</p>
-          <a class="btn" href="RTN/Login.html">Request Access</a>
+          <a class="btn" href="RTN/Login.html?role=compliance">Request Access</a>
+        </article>
+        <article class="card">
+          <h2>Admin compliance review</h2>
+          <p>PRΛN admins review compliance documents, service requests, trade facilitation requests, and manual assessments.</p>
+          <a class="btn" href="RTN/Login.html?role=admin">Admin Login</a>
         </article>
       </div>
     </section>
@@ -106,6 +135,14 @@
         <div class="step"><strong>3. Review</strong>PRΛN manually assesses surplus, deficit, or balanced position.</div>
         <div class="step"><strong>4. Facilitate</strong>Entities request help accessing IEX, PXIL, or HPX channels.</div>
       </div>
+    </section>
+
+    <section class="access-strip" aria-label="Compliance dashboard access">
+      <div>
+        <h2>Already registered for compliance?</h2>
+        <p>Open the same PRΛN login and the platform routes compliance entities or admins to the right dashboard after authentication.</p>
+      </div>
+      <a class="btn" href="RTN/Login.html?role=compliance">Open Compliance Login</a>
     </section>
   </main>
 </body>

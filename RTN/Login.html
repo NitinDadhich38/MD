@@ -426,6 +426,59 @@
       color: var(--col-accent-hover);
     }
 
+    .access-panel {
+      width: 100%;
+      max-width: 860px;
+      margin-top: 24px;
+    }
+
+    .access-label {
+      display: block;
+      color: var(--col-accent);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .access-card {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(22, 163, 74, 0.14);
+      border-radius: 8px;
+      padding: 18px;
+      color: var(--col-body);
+      transition: var(--transition);
+    }
+
+    .access-card:hover,
+    .access-card.is-active {
+      border-color: rgba(22, 163, 74, 0.42);
+      background: rgba(255, 255, 255, 0.92);
+      transform: translateY(-2px);
+    }
+
+    .access-card strong {
+      display: block;
+      color: var(--col-primary);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    .access-card span {
+      display: block;
+      font-size: 0.88rem;
+      line-height: 1.55;
+    }
+
     /* =========================
          6. FOOTER
          ========================= */
@@ -489,6 +542,7 @@
       .nav-items { flex-direction: column; }
 
       .social-grid { grid-template-columns: 1fr; }
+      .access-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -735,8 +789,9 @@
     <a href="../index.html" class="nav-logo"><span>PRΛN</span></a>
     <div class="nav-right">
       <ul class="nav-items">
-        <li><a href="../MainPage.html" class="nav-link">Home</a></li>
-        <li><a href="#" class="nav-link">About</a></li>
+        <li><a href="../Marketplace.php" class="nav-link">Marketplace</a></li>
+        <li><a href="../Compliance.html" class="nav-link">Compliance</a></li>
+        <li><a href="Login.html?role=admin" class="nav-link">Admin</a></li>
       </ul>
       <a href="Login.html" class="btn-login">Login</a>
     </div>
@@ -765,8 +820,8 @@
     <!-- RIGHT CONTENT (Form) -->
     <section class="content-stream">
       <div class="glass-card" id="signup-card">
-        <h2 class="card-title">Login</h2>
-        <p class="card-desc">Enter your credentials to continue.</p>
+        <h2 class="card-title" id="login-title">Login</h2>
+        <p class="card-desc" id="login-desc">Enter your credentials to continue.</p>
 
         <form action="login.php" method="POST">
           <div class="form-group">
@@ -786,7 +841,25 @@
         </form>
 
         <div class="login-link">
-          New to PRΛN? <a href="User1.html">Create an account</a>
+          New to PRΛN? <a href="../Marketplace.php#voluntary-workflow">Choose voluntary workflow</a> or <a href="../Compliance.html#compliance-workflow">open compliance</a>.
+        </div>
+      </div>
+
+      <div class="access-panel" aria-label="PRAN login roles">
+        <span class="access-label">Choose the right access path</span>
+        <div class="access-grid">
+          <a class="access-card" data-role-card="voluntary" href="Login.html?role=voluntary">
+            <strong>Voluntary Marketplace</strong>
+            <span>Seller, buyer, project submission, and voluntary marketplace dashboards.</span>
+          </a>
+          <a class="access-card" data-role-card="compliance" href="Login.html?role=compliance">
+            <strong>Compliance Entity</strong>
+            <span>CCTS documents, service requests, position review, and trade facilitation.</span>
+          </a>
+          <a class="access-card" data-role-card="admin" href="Login.html?role=admin">
+            <strong>Admin Login</strong>
+            <span>PRΛN team review console for entities, projects, requests, and assessments.</span>
+          </a>
         </div>
       </div>
     </section>
@@ -806,20 +879,20 @@
       <div class="footer-col">
         <h4 class="footer-heading">Platform</h4>
         <ul class="footer-links">
-          <li><a href="#">Register NGO</a></li>
-          <li><a href="#">Buy Credits</a></li>
-          <li><a href="#">Community</a></li>
-          <li><a href="#">Explorer</a></li>
+          <li><a href="../Marketplace.php#voluntary-workflow">Voluntary Workflow</a></li>
+          <li><a href="../Marketplace.php#projects">Approved Projects</a></li>
+          <li><a href="CBR.html">Corporate Buyers</a></li>
+          <li><a href="../MainPage.html">Seller Registration</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4 class="footer-heading">Company</h4>
         <ul class="footer-links">
-          <li><a href="#">About Us</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Impact Reports</a></li>
-          <li><a href="#">Contact</a></li>
+          <li><a href="../Compliance.html#compliance-workflow">Compliance Workflow</a></li>
+          <li><a href="ComplianceEntity.html">Compliance Registration</a></li>
+          <li><a href="Login.html?role=compliance">Compliance Login</a></li>
+          <li><a href="Login.html?role=admin">Admin Login</a></li>
         </ul>
       </div>
 
@@ -885,11 +958,37 @@
         card.style.transform = 'translateY(0)';
       }, 100);
 
-      const params = new URLSearchParams(window.location.search);
-      const status = document.getElementById('form-status');
-      const error = params.get('error');
+          const params = new URLSearchParams(window.location.search);
+          const status = document.getElementById('form-status');
+          const error = params.get('error');
+          const role = (params.get('role') || '').toLowerCase();
+          const title = document.getElementById('login-title');
+          const desc = document.getElementById('login-desc');
+          const roleCopy = {
+            admin: {
+              title: 'Admin Login',
+              desc: 'Use your PRΛN team credentials to open the admin review console.'
+            },
+            compliance: {
+              title: 'Compliance Login',
+              desc: 'Compliance entities can access documents, service requests, trade facilitation, and reviewed positions.'
+            },
+            voluntary: {
+              title: 'Marketplace Login',
+              desc: 'Voluntary sellers and buyers can access project dashboards, purchase requests, and marketplace activity.'
+            }
+          };
 
-      if (status && error) {
+          if (roleCopy[role]) {
+            title.textContent = roleCopy[role].title;
+            desc.textContent = roleCopy[role].desc;
+          }
+
+          document.querySelectorAll('[data-role-card]').forEach((card) => {
+            card.classList.toggle('is-active', card.dataset.roleCard === role);
+          });
+
+          if (status && error) {
         status.style.display = 'block';
         status.style.color = 'var(--col-error)';
         status.textContent = error;

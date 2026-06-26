@@ -146,6 +146,137 @@ try {
             padding: 60px 40px;
         }
 
+        .workflow-hub {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 72px 40px 20px;
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--brand-primary);
+            background: var(--brand-soft);
+            border: 1px solid rgba(34, 197, 94, 0.18);
+            border-radius: 999px;
+            padding: 8px 14px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .workflow-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 32px;
+            align-items: flex-end;
+            margin: 20px 0 28px;
+        }
+
+        .workflow-header h2 {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+            font-size: clamp(2rem, 4vw, 3.35rem);
+            line-height: 1.04;
+            margin: 0;
+            max-width: 760px;
+        }
+
+        .workflow-header p {
+            max-width: 470px;
+            margin: 0;
+            color: var(--text-body);
+        }
+
+        .workflow-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .workflow-card {
+            background: #fff;
+            border: 1px solid rgba(20, 83, 45, 0.1);
+            border-radius: 8px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            min-height: 280px;
+            box-shadow: 0 18px 45px -32px rgba(15, 23, 42, 0.35);
+        }
+
+        .workflow-card strong {
+            color: var(--brand-primary);
+            font-family: var(--font-display);
+            font-size: 0.82rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .workflow-card h3 {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+            font-size: 1.35rem;
+            line-height: 1.18;
+            margin: 0 0 12px;
+        }
+
+        .workflow-card p {
+            margin: 0 0 22px;
+            color: var(--text-body);
+            line-height: 1.65;
+        }
+
+        .workflow-actions {
+            margin-top: auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .workflow-actions a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(20, 83, 45, 0.16);
+            border-radius: 999px;
+            padding: 10px 14px;
+            color: var(--brand-primary);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-decoration: none;
+            line-height: 1;
+        }
+
+        .workflow-actions a.primary-action {
+            background: var(--brand-primary);
+            color: #fff;
+        }
+
+        .listing-header {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .listing-header h2 {
+            font-family: var(--font-display);
+            color: var(--text-heading);
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            line-height: 1.08;
+            margin: 0;
+        }
+
+        .listing-header p {
+            margin: 0;
+            max-width: 460px;
+        }
+
         .mp-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -321,12 +452,18 @@ try {
            6. RESPONSIVE QUERIES
            ========================================= */
         @media (max-width: 1024px) {
+            .workflow-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
             .mp-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
         }
 
         @media (max-width: 768px) {
+            .workflow-hub { padding: 52px 20px 8px; }
+            .workflow-header, .listing-header { flex-direction: column; align-items: flex-start; }
+            .workflow-grid { grid-template-columns: 1fr; }
             .marketplace-container { padding: 40px 20px; }
             .mp-grid { grid-template-columns: 1fr; }
             .premium-support-card { padding: 32px 20px; }
@@ -465,25 +602,83 @@ try {
             </svg>
         </a>
         <ul class="nav-links">
-            <li><a href="index.html#participants" class="nav-link">About</a></li>
-            <li><a href="index.html#how-section" class="nav-link">How It Works</a></li>
-            <li><a href="index.html#section12" class="nav-link">Insights</a></li>
-            <li><a href="contact.html" class="btn-green">Contact us</a></li>
+            <li><a href="#voluntary-workflow" class="nav-link">Voluntary Workflow</a></li>
+            <li><a href="#projects" class="nav-link">Projects</a></li>
+            <li><a href="Compliance.html" class="nav-link">Compliance</a></li>
+            <li><a href="RTN/Login.html?role=admin" class="btn-green">Admin Login</a></li>
         </ul>
     </nav>
 
     <header class="mp-hero">
         <div class="mp-hero-overlay"></div>
         <div class="mp-hero-content">
-            <h1 class="mp-hero-title">Driving Real Climate Impact</h1>
-            <p class="mp-hero-subtitle">35,193 verified carbon credits successfully retired through the PRAN ecosystem.</p>
+            <h1 class="mp-hero-title">Voluntary Carbon Marketplace</h1>
+            <p class="mp-hero-subtitle">Discover approved carbon projects, onboard sellers and corporate buyers, and move voluntary credit requests through PRΛN's marketplace workflow.</p>
         </div>
     </header>
 
     <!-- NEW MARKETPLACE WRAPPER -->
+    <section class="workflow-hub" id="voluntary-workflow">
+        <span class="section-kicker">Voluntary Marketplace</span>
+        <div class="workflow-header">
+            <h2>Everything voluntary now starts from Marketplace.</h2>
+            <p>Seller onboarding, buyer registration, approved projects, purchase requests, and admin review are grouped here so this section stays clearly separate from CCTS compliance.</p>
+        </div>
+
+        <div class="workflow-grid">
+            <article class="workflow-card">
+                <strong>Seller Flow</strong>
+                <h3>Register project owners</h3>
+                <p>NGOs, institutions, municipal bodies, communities, and local bodies register here before submitting voluntary carbon projects.</p>
+                <div class="workflow-actions">
+                    <a class="primary-action" href="MainPage.html">Seller Registration</a>
+                    <a href="RTN/Login.html?role=voluntary">Seller Login</a>
+                </div>
+            </article>
+
+            <article class="workflow-card">
+                <strong>Buyer Flow</strong>
+                <h3>Onboard corporate buyers</h3>
+                <p>Companies and ESG teams can register, browse approved projects, and send voluntary purchase or sponsorship requests.</p>
+                <div class="workflow-actions">
+                    <a class="primary-action" href="RTN/CBR.html">Buyer Registration</a>
+                    <a href="#projects">Browse Projects</a>
+                </div>
+            </article>
+
+            <article class="workflow-card">
+                <strong>Project Flow</strong>
+                <h3>Submit and track projects</h3>
+                <p>Logged-in seller accounts submit project evidence and track admin status before listings appear in the marketplace.</p>
+                <div class="workflow-actions">
+                    <a class="primary-action" href="RTN/Login.html?role=voluntary&login_required=1">Submit Project</a>
+                    <a href="RTN/Login.html?role=voluntary">Open Dashboard</a>
+                </div>
+            </article>
+
+            <article class="workflow-card">
+                <strong>Admin Flow</strong>
+                <h3>Approve marketplace activity</h3>
+                <p>PRΛN admins review seller entities, project submissions, and buyer requests before anything moves publicly.</p>
+                <div class="workflow-actions">
+                    <a class="primary-action" href="RTN/Login.html?role=admin">Admin Login</a>
+                    <a href="Compliance.html">Compliance Section</a>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <div class="marketplace-container">
 
-        <main class="mp-grid">
+        <div class="listing-header" id="projects">
+            <div>
+                <span class="section-kicker">Approved Voluntary Projects</span>
+                <h2>Marketplace listings</h2>
+            </div>
+            <p>Only admin-approved voluntary projects appear here. Compliance documents, service requests, and CCTS access live in the Compliance section.</p>
+        </div>
+
+        <main class="mp-grid" aria-label="Approved voluntary carbon projects">
             <?php if (count($realProjects) > 0): ?>
                 <?php foreach ($realProjects as $project): ?>
                     <?php
@@ -712,15 +907,18 @@ The project achieves its objective of avoiding deforestation by reinforcing park
             <div class="footer-nav">
                 <h4>Marketplace</h4>
                 <ul>
-                    <li><a href="#">Project Registry</a></li>
-                    <li><a href="#">Indian Carbon Market</a></li>
-                    <li><a href="#"> Buyer Marketplace</a></li>
+                    <li><a href="#voluntary-workflow">Voluntary Workflow</a></li>
+                    <li><a href="#projects">Approved Projects</a></li>
+                    <li><a href="RTN/CBR.html">Buyer Registration</a></li>
+                    <li><a href="MainPage.html">Seller Registration</a></li>
                 </ul>
             </div>
 
             <div class="footer-nav">
                 <h4>Quick Links</h4>
                 <ul>
+                    <li><a href="Compliance.html">Compliance Section</a></li>
+                    <li><a href="RTN/Login.html?role=admin">Admin Login</a></li>
                     <li><a href="contact.html">Contact Us</a></li>
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms of Service</a></li>
