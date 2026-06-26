@@ -1,6 +1,13 @@
 -- PRAN platform schema for static HTML + PHP + MySQL shared hosting.
 -- Additive to the existing production `ngos` table unless noted.
 
+-- Existing production ngos table additions required by VA-1/VA-5/VA-9.
+-- Run these once after confirming the columns are not already present.
+ALTER TABLE ngos ADD COLUMN user_id INT NULL;
+ALTER TABLE ngos ADD COLUMN kyc_status ENUM('PENDING','UNDER_REVIEW','APPROVED','REJECTED') DEFAULT 'PENDING';
+ALTER TABLE ngos ADD COLUMN kyc_reviewed_by INT NULL;
+ALTER TABLE ngos ADD COLUMN kyc_reviewed_at TIMESTAMP NULL;
+
 CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   email VARCHAR(255) NOT NULL UNIQUE,

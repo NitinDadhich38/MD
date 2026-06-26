@@ -1236,7 +1236,7 @@ input[type="checkbox"]:focus-visible + span {
             </aside>
 
             <section class="form-viewport">
-                <form id="corporateForm" novalidate>
+                <form id="corporateForm" novalidate action="register_corporate.php" method="post" enctype="multipart/form-data">
 
                     <!-- STEP 1: COMPANY INFORMATION -->
                     <div class="section-animate active" id="step1">
@@ -1247,13 +1247,13 @@ input[type="checkbox"]:focus-visible + span {
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="companyName" class="required">Company Name</label>
-                            <input type="text" id="companyName" required placeholder="Official company name">
+                            <input type="text" id="companyName" name="companyName" required placeholder="Official company name">
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="companyType" class="required">Company Type</label>
-                                <select id="companyType" required
+                                <select id="companyType" name="companyType" required
                                     onchange="toggleOther('companyType', 'otherCompanyContainer')">
                                     <option value="">Select Type...</option>
                                     <option value="private">Private Ltd</option>
@@ -1265,12 +1265,12 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherCompanyContainer">
-                                    <input type="text" id="otherCompanyType" placeholder="Specify type">
+                                    <input type="text" id="otherCompanyType" name="otherCompanyType" placeholder="Specify type">
                                 </div>
                             </div>
                             <div class="field-wrapper">
                                 <label for="industrySector" class="required">Industry Sector</label>
-                                <select id="industrySector" required
+                                <select id="industrySector" name="industrySector" required
                                     onchange="toggleOther('industrySector', 'otherIndustryContainer')">
                                     <option value="">Select Sector...</option>
                                     <option value="manufacturing">Manufacturing</option>
@@ -1280,7 +1280,7 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherIndustryContainer">
-                                    <input type="text" id="otherIndustry" placeholder="Specify sector">
+                                    <input type="text" id="otherIndustry" name="otherIndustry" placeholder="Specify sector">
                                 </div>
                             </div>
                         </div>
@@ -1288,24 +1288,24 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="yearOfIncorporation">Incorporation Year</label>
-                                <input type="number" id="yearOfIncorporation" placeholder="e.g. 2005" min="1800"
+                                <input type="number" id="yearOfIncorporation" name="yearOfIncorporation" placeholder="e.g. 2005" min="1800"
                                     max="2025">
                             </div>
                             <div class="field-wrapper">
                                 <label for="companyWebsite">Website</label>
-                                <input type="text" id="companyWebsite" placeholder="https://">
+                                <input type="text" id="companyWebsite" name="companyWebsite" placeholder="https://">
                             </div>
                         </div>
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="address" class="required">Registered Address</label>
-                            <textarea id="address" rows="3" required placeholder="Full business address"></textarea>
+                            <textarea id="address" name="address" rows="3" required placeholder="Full business address"></textarea>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="country" class="required">Country</label>
-                                <select id="country" required
+                                <select id="country" name="country" required
                                     onchange="toggleOther('country', 'otherCountryContainer')">
                                     <option value="">Select Country...</option>
                                     <option value="india">India</option>
@@ -1315,23 +1315,27 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherCountryContainer">
-                                    <input type="text" id="otherCountry" placeholder="Specify country">
+                                    <input type="text" id="otherCountry" name="otherCountry" placeholder="Specify country">
                                 </div>
                             </div>
                             <div class="field-wrapper">
                                 <label for="cityState" class="required">City / State</label>
-                                <input type="text" id="cityState" required placeholder="e.g. Mumbai, Maharashtra">
+                                <input type="text" id="cityState" name="cityState" required placeholder="e.g. Mumbai, Maharashtra">
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="corporateEmail" class="required">Corporate Email</label>
-                                <input type="email" id="corporateEmail" required placeholder="info@company.com">
+                                <input type="email" id="corporateEmail" name="corporateEmail" required placeholder="info@company.com">
                             </div>
                             <div class="field-wrapper">
-                                <label for="contactNumber" class="required">Contact Number</label>
-                                <input type="tel" id="contactNumber" required placeholder="+91 98XXXXXX00">
+                                <label for="companyContactNumber" class="required">Contact Number</label>
+                                <input type="tel" id="companyContactNumber" name="companyContactNumber" required placeholder="+91 98XXXXXX00">
+                            </div>
+                            <div class="field-wrapper">
+                                <label for="accountPassword" class="required">Account Password</label>
+                                <input type="password" id="accountPassword" name="password" minlength="8" required placeholder="Minimum 8 characters">
                             </div>
                         </div>
 
@@ -1341,28 +1345,28 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="authPersonName" class="required">Full Name</label>
-                                <input type="text" id="authPersonName" required>
+                                <input type="text" id="authPersonName" name="authPersonName" required>
                             </div>
                             <div class="field-wrapper">
                                 <label for="designation" class="required">Designation</label>
-                                <input type="text" id="designation" required>
+                                <input type="text" id="designation" name="designation" required>
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
-                                <label for="contactNumber" class="required">Contact Number</label>
-                                <input type="tel" id="contactNumber" required placeholder="+91 98XXXXXX00">
+                                <label for="contactPhone" class="required">Contact Number</label>
+                                <input type="tel" id="contactPhone" name="contactPhone" required placeholder="+91 98XXXXXX00">
                             </div>
 
                             <div class="field-wrapper">
-                                <label for="corporateEmail" class="required">Contact Email</label>
-                                <input type="email" id="corporateEmail" required placeholder="Email address">
+                                <label for="contactEmail" class="required">Contact Email</label>
+                                <input type="email" id="contactEmail" name="contactEmail" required placeholder="Email address">
                             </div>
 
                             <div class="field-wrapper">
                                 <label for="linkedinProfile">LinkedIn Profile (Optional)</label>
-                                <input type="text" id="linkedinProfile" placeholder="Paste LinkedIn profile URL">
+                                <input type="text" id="linkedinProfile" name="linkedinProfile" placeholder="Paste LinkedIn profile URL">
                             </div>
                         </div>
 
@@ -1370,7 +1374,7 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="field-wrapper full-width">
                             <label class="required">Upload Authorized Person ID Proof</label>
                             <div class="file-dropzone">
-                                <input type="file" id="authIdProof" required>
+                                <input type="file" id="authIdProof" name="authIdProof" required>
                                 <span class="zone-icon">🪪</span>
                                 <span class="zone-text">Aadhaar / Passport / ID (PDF/JPG)</span>
                             </div>
@@ -1387,7 +1391,7 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="purchasePurpose" class="required">Purpose</label>
-                                <select id="purchasePurpose" required>
+                                <select id="purchasePurpose" name="purchasePurpose" required>
                                     <option value="">Select Purpose...</option>
                                     <option value="neutrality">Carbon Neutrality</option>
                                     <option value="netzero">Net Zero Goal</option>
@@ -1397,7 +1401,7 @@ input[type="checkbox"]:focus-visible + span {
                             </div>
                             <div class="field-wrapper">
                                 <label for="purchaseQuantity" class="required">Expected Quantity</label>
-                                <select id="purchaseQuantity" required>
+                                <select id="purchaseQuantity" name="purchaseQuantity" required>
                                     <option value="">Select Credits...</option>
                                     <option value="<1000">&lt;1000</option>
                                     <option value="1000-5000">1000–5000</option>
@@ -1417,18 +1421,19 @@ input[type="checkbox"]:focus-visible + span {
                                 <div class="chip" data-val="blue">Blue Carbon</div>
                                 <div class="chip" data-val="methane">Methane Reduction</div>
                             </div>
+                            <input type="hidden" id="preferredCreditCategories" name="preferred_credit_categories">
                         </div>
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="existingSuppliers" class="required">Do you have existing suppliers?</label>
-                            <select id="existingSuppliers" required
+                            <select id="existingSuppliers" name="existingSuppliers" required
                                 onchange="toggleOther('existingSuppliers', 'supplierDetailsContainer')">
                                 <option value="">Select...</option>
                                 <option value="no">No</option>
                                 <option value="yes">Yes</option>
                             </select>
                             <div class="conditional-input" id="supplierDetailsContainer">
-                                <textarea id="supplierDetails" rows="3"
+                                <textarea id="supplierDetails" name="supplierDetails" rows="3"
                                     placeholder="Please specify supplier name or details"></textarea>
                             </div>
                         </div>
@@ -1436,7 +1441,7 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="projectGeography" class="required">Preferred Geography</label>
-                                <select id="projectGeography" required
+                                <select id="projectGeography" name="projectGeography" required
                                     onchange="toggleOther('projectGeography', 'otherRegionContainer')">
                                     <option value="">Select Region...</option>
                                     <option value="india">India</option>
@@ -1445,12 +1450,12 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherRegionContainer">
-                                    <input type="text" id="otherRegion" placeholder="Specify region">
+                                    <input type="text" id="otherRegion" name="otherRegion" placeholder="Specify region">
                                 </div>
 
                                 <div class="field-wrapper">
                                     <label for="purchaseFrequency" class="required">Purchase Frequency</label>
-                                    <select id="purchaseFrequency" required>
+                                    <select id="purchaseFrequency" name="purchaseFrequency" required>
                                         <option value="">Select Frequency</option>
                                         <option value="onetime">One-time</option>
                                         <option value="quarterly">Quarterly</option>
@@ -1462,7 +1467,7 @@ input[type="checkbox"]:focus-visible + span {
                             </div>
                             <div class="field-wrapper">
                                 <label for="annualBudget">Est. Annual Budget for Carbon Credits (USD)</label>
-                                <input type="number" id="annualBudget" min="0" placeholder="e.g. 50000">
+                                <input type="number" id="annualBudget" name="annualBudget" min="0" placeholder="e.g. 50000">
                             </div>
                         </div>
                     </div>
@@ -1477,11 +1482,11 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="cinNumber" class="required">Business Registration / CIN Number</label>
-                                <input type="text" id="cinNumber" required placeholder="Registration ID">
+                                <input type="text" id="cinNumber" name="cinNumber" required placeholder="Registration ID">
                             </div>
                             <div class="field-wrapper">
                                 <label for="gstNumber" class="required">GST / Tax ID</label>
-                                <input type="text" id="gstNumber" required placeholder="Tax ID Number">
+                                <input type="text" id="gstNumber" name="gstNumber" required placeholder="Tax ID Number">
                             </div>
                         </div>
 
@@ -1489,7 +1494,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label class="required">Incorporation Cert.</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="regCertificate" required>
+                                    <input type="file" id="regCertificate" name="regCertificate" required>
                                     <span class="zone-icon">📜</span>
                                     <span class="zone-text">Upload PDF</span>
                                 </div>
@@ -1497,7 +1502,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label class="required">PAN / Tax Doc</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="panDocument" required>
+                                    <input type="file" id="panDocument" name="panDocument" required>
                                     <span class="zone-icon">💳</span>
                                     <span class="zone-text">Upload PDF</span>
                                 </div>
@@ -1508,7 +1513,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label>Company Logo</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="companyLogo" accept="image/*">
+                                    <input type="file" id="companyLogo" name="companyLogo" accept="image/*">
                                     <span class="zone-icon">🖼️</span>
                                     <span class="zone-text">Upload Image</span>
                                 </div>
@@ -1516,7 +1521,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label>Sustainability Report</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="sustainabilityReport" accept=".pdf">
+                                    <input type="file" id="sustainabilityReport" name="sustainabilityReport" accept=".pdf">
                                     <span class="zone-icon">📑</span>
                                     <span class="zone-text">Upload PDF (Optional)</span>
                                 </div>
@@ -1534,7 +1539,7 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="netZeroCommitment">Net Zero Commitment?</label>
-                                <select id="netZeroCommitment">
+                                <select id="netZeroCommitment" name="netZeroCommitment">
                                     <option value="">Select...</option>
                                     <option value="yes">Yes</option>
                                     <option value="no">No</option>
@@ -1543,7 +1548,7 @@ input[type="checkbox"]:focus-visible + span {
                             </div>
                             <div class="field-wrapper">
                                 <label for="netZeroYear">Target Year</label>
-                                <select id="netZeroYear" onchange="toggleOther('netZeroYear', 'otherYearContainer')">
+                                <select id="netZeroYear" name="netZeroYear" onchange="toggleOther('netZeroYear', 'otherYearContainer')">
                                     <option value="">Select...</option>
                                     <option value="2030">2030</option>
                                     <option value="2040">2040</option>
@@ -1551,7 +1556,7 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherYearContainer">
-                                    <input type="text" id="otherYear" placeholder="Specify Year">
+                                    <input type="text" id="otherYear" name="otherYear" placeholder="Specify Year">
                                 </div>
                             </div>
                         </div>
@@ -1562,22 +1567,22 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="esgOfficerName" class="required">Officer Name</label>
-                                <input type="text" id="esgOfficerName" required>
+                                <input type="text" id="esgOfficerName" name="esgOfficerName" required>
                             </div>
                             <div class="field-wrapper">
                                 <label for="officerPhone" class="required">Contact Number</label>
-                                <input type="tel" id="officerPhone" required>
+                                <input type="tel" id="officerPhone" name="officerPhone" required>
                             </div>
                         </div>
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="officerEmail" class="required">Officer Email</label>
-                            <input type="email" id="officerEmail" required>
+                            <input type="email" id="officerEmail" name="officerEmail" required>
                         </div>
 
                         <div class="field-wrapper full-width">
                             <label for="esgGoals">Sustainability / ESG Goals Description</label>
-                            <textarea id="esgGoals" rows="4"
+                            <textarea id="esgGoals" name="esgGoals" rows="4"
                                 placeholder="Briefly describe your objectives..."></textarea>
                         </div>
                     </div>
@@ -1597,12 +1602,12 @@ input[type="checkbox"]:focus-visible + span {
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="corporateVision">Corporate Sustainability Vision</label>
-                            <textarea id="corporateVision" rows="3" placeholder="Long-term vision..."></textarea>
+                            <textarea id="corporateVision" name="corporateVision" rows="3" placeholder="Long-term vision..."></textarea>
                         </div>
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="envAchievements">Key Achievements</label>
-                            <textarea id="envAchievements" rows="3" placeholder="Major milestones..."></textarea>
+                            <textarea id="envAchievements" name="envAchievements" rows="3" placeholder="Major milestones..."></textarea>
                         </div>
 
 
@@ -1610,7 +1615,7 @@ input[type="checkbox"]:focus-visible + span {
                         <div
                             style="background: #F9FAFB; padding: 24px; border-radius: 16px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 16px;">
                             <label style="display:flex; gap:16px; align-items:flex-start; cursor:pointer;">
-                                <input type="checkbox" id="declaration" required
+                                <input type="checkbox" id="declaration" name="declaration" required
                                     style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
                                 <div style="font-size:0.95rem; line-height:1.5; color:var(--text-body);">
                                     I confirm that the information provided is true and my company is authorized to
@@ -1618,7 +1623,7 @@ input[type="checkbox"]:focus-visible + span {
                                 </div>
                             </label>
                             <label style="display:flex; gap:16px; align-items:flex-start; cursor:pointer;">
-                                <input type="checkbox" id="termsConsent" required
+                                <input type="checkbox" id="termsConsent" name="termsConsent" required
                                     style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
                                 <div style="font-size:0.95rem; line-height:1.5; color:var(--text-body);">
                                     I agree to the <strong style="color:var(--primary-main);">Terms of Service</strong>
@@ -1639,7 +1644,7 @@ input[type="checkbox"]:focus-visible + span {
                             Your Corporate Registration has been submitted successfully. Our team will verify your
                             credentials within 3–5 working days.
                         </p>
-                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='CBR1.html'">Continue</button>
+                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='Login.html'">Continue</button>
                     </div>
                 </form>
 
@@ -1688,7 +1693,7 @@ input[type="checkbox"]:focus-visible + span {
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms of Service</a></li>
                     <li><a href="#">Cookie Policy</a></li>
-                    <li><a href="#">Compliance</a></li>
+                    <li><a href="../Compliance.html">Compliance</a></li>
                 </ul>
             </div>
         </div>
@@ -1806,11 +1811,11 @@ input[type="checkbox"]:focus-visible + span {
         }
 
         function nextStep() {
-            // if(validateStep(currentStep)) {
-            saveDraft();
-            if (currentStep === totalSteps) submitForm();
-            else { currentStep++; updateUI(); }
-            // }
+            if(validateStep(currentStep)) {
+                saveDraft();
+                if (currentStep === totalSteps) submitForm();
+                else { currentStep++; updateUI(); }
+            }
         }
 
         function prevStep() { if (currentStep > 1) { currentStep--; updateUI(); } }
@@ -1818,10 +1823,13 @@ input[type="checkbox"]:focus-visible + span {
         function submitForm() {
             const btn = document.getElementById('nextBtn');
             btn.innerHTML = 'Submitting...'; btn.style.opacity = '0.7';
-            setTimeout(() => {
-                currentStep++; localStorage.removeItem('corporateDraft'); updateUI();
-                setTimeout(() => { document.getElementById("stepSuccess").scrollIntoView({ behavior: "smooth", block: "center" }); }, 200);
-            }, 1500);
+
+            // Gather category chips
+            const selectedChips = Array.from(document.querySelectorAll('#categoryChips .chip.selected')).map(el => el.getAttribute('data-val'));
+            document.getElementById('preferredCreditCategories').value = selectedChips.join(',');
+
+            // Submit the real form
+            document.getElementById('corporateForm').submit();
         }
 
         function validateStep(step) {

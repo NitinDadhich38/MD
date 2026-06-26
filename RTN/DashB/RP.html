@@ -4,40 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="refresh" content="0; url=RP.php">
     <title>PRΛN | Project Detail View</title>
-    
+    <script>window.location.replace('RP.php' + window.location.search);</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         /* ====================================================================
            DESIGN TOKENS & SAAS POLISH (Unchanged UI)
            ==================================================================== */
         :root {
-            --col-primary: #0F172A;      
-            --col-accent: #16A34A;       
+            --col-primary: #0F172A;
+            --col-accent: #16A34A;
             --col-accent-hover: #15803D;
             --col-bg: #F8FAFC;
-            
+
             --text-main: #0F172A;
             --text-body: #334155;
             --text-muted: #64748B;
-            
+
             --radius-xl: 20px;
             --radius-lg: 12px;
             --nav-height: 80px;
             --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
             --shadow-float: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-            
+
             --font-display: 'Space Grotesk', sans-serif;
             --font-body: 'Manrope', sans-serif;
             --font-mono: 'JetBrains Mono', monospace;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-        
+
         body {
             font-family: var(--font-body);
             background: var(--col-bg);
@@ -69,38 +71,38 @@
 
         /* --- HERO SLIDER --- */
         .hero-section {
-            width: 100%; 
-            height: 480px; 
-            position: relative; 
+            width: 100%;
+            height: 480px;
+            position: relative;
             overflow: hidden;
-            background: #0f172a; 
+            background: #0f172a;
         }
-        
+
         .slider-track {
             display: flex; height: 100%; width: 100%;
             transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        
+
         .slide-item {
-            min-width: 100%; 
-            height: 100%; 
+            min-width: 100%;
+            height: 100%;
             position: relative;
         }
-        
+
         .slide-img {
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
             object-position: center center;
             display: block;
         }
-        
+
         .slide-overlay {
             position: absolute; inset: 0;
             background: linear-gradient(to top, rgba(15, 23, 42, 0.9) 0%, rgba(15, 23, 42, 0.4) 40%, rgba(15, 23, 42, 0) 100%);
             pointer-events: none;
         }
-        
+
         .slide-caption {
             position: absolute; bottom: 0; left: 0; width: 100%;
             padding: 40px 60px; z-index: 2;
@@ -128,7 +130,7 @@
             max-width: 1200px; margin: -60px auto 60px; padding: 0 24px;
             position: relative; z-index: 2;
         }
-        
+
         .project-header-block {
             background: white; border-radius: var(--radius-xl);
             padding: 32px; box-shadow: var(--shadow-float);
@@ -136,7 +138,7 @@
             display: flex; justify-content: space-between; align-items: flex-end;
         }
         .ph-title {
-            font-family: var(--font-display); font-size: 2.25rem; font-weight: 800; 
+            font-family: var(--font-display); font-size: 2.25rem; font-weight: 800;
             color: var(--col-primary); line-height: 1.1; margin-bottom: 12px; letter-spacing: -0.02em;
         }
         .ph-meta-row { display: flex; align-items: center; gap: 12px; }
@@ -150,7 +152,7 @@
         }
 
         .card-badge {
-            font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; font-weight: 700; 
+            font-size: 0.85rem; padding: 8px 16px; border-radius: 8px; font-weight: 700;
             text-transform: uppercase; letter-spacing: 0.05em;
         }
 
@@ -163,7 +165,7 @@
             box-shadow: var(--shadow-card); border: 1px solid #E2E8F0;
             padding: 32px; margin-bottom: 32px; overflow: hidden;
         }
-        
+
         .card-header {
             display: flex; justify-content: space-between; align-items: center;
             margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #F1F5F9;
@@ -185,7 +187,7 @@
         .impact-metric { margin-bottom: 20px; }
         .impact-metric .val { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; color: white; line-height: 1; }
         .impact-metric .lbl { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; display: block; font-weight: 500; }
-        
+
         .timeline { position: relative; padding-left: 20px; display: flex; flex-direction: column; gap: 24px; margin-top: 10px; }
         .timeline::before {
             content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: #E2E8F0;
@@ -220,7 +222,7 @@
             .ph-title { font-size: 1.75rem; }
             .project-header-block { flex-direction: column; align-items: flex-start; gap: 20px; }
         }
-        
+
         .error-container {
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             height: 100vh; text-align: center; padding: 20px; color: var(--text-muted);
@@ -231,7 +233,7 @@
 
     <nav class="glass-nav">
         <a href="../index.html" class="nav-logo"><span>PRΛN</span></a>
-        <a href="dashngo.html" class="nav-btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+        <a href="dashngo.php" class="nav-btn-back"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
     </nav>
 
     <section class="hero-section" id="heroSection">
@@ -240,7 +242,7 @@
     </section>
 
     <main class="dashboard-container" id="mainContent">
-        
+
         <div class="project-header-block">
             <div>
                 <div class="ph-meta-row" style="margin-bottom:8px;">
@@ -255,9 +257,9 @@
         </div>
 
         <div class="dash-grid">
-            
+
             <div class="col-left">
-                
+
                 <div class="dash-card">
                     <div class="card-header">
                         <div class="card-title"><i class="fa-regular fa-id-card"></i> Basic Details</div>
@@ -289,13 +291,13 @@
                 <div class="dash-card" id="specificCard"></div>
 
                 <div class="dash-card" style="padding:0; height:320px; position:relative;">
-                    <iframe 
+                    <iframe
                         id="mapFrame"
-                        width="100%" 
-                        height="100%" 
-                        style="border:0;" 
-                        allowfullscreen="" 
-                        loading="lazy" 
+                        width="100%"
+                        height="100%"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade">
                     </iframe>
                     <div style="position:absolute; bottom:16px; left:16px; background:white; padding:8px 16px; border-radius:8px; font-weight:600; font-size:0.8rem; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
@@ -306,7 +308,7 @@
             </div>
 
             <div class="col-right">
-                
+
                 <div class="dash-card impact-card">
                     <div class="card-header">
                         <div class="card-title"><i class="fa-solid fa-seedling"></i> Ecological Impact</div>
@@ -364,11 +366,11 @@
             project: null,
             projectId: null,
             sliderIndex: 0,
-            
+
             init() {
                 // 1. SAFE DATA FETCHING
                 this.projectId = localStorage.getItem('activeProjectId');
-                
+
                 if (!this.projectId) {
                     this.showError("No project ID found. Please select a project from the dashboard.");
                     return;
@@ -376,7 +378,7 @@
 
                 // Get Source of Truth (Same key used by TP/SP)
                 const allProjects = JSON.parse(localStorage.getItem('blueCredProjects') || '[]');
-                
+
                 // 2. STRICT EQUALITY CHECK
                 this.project = allProjects.find(p => p.id === this.projectId);
 
@@ -392,7 +394,7 @@
                 this.renderImpact();
                 this.renderLocationAndMap();
                 this.renderSlider();
-                
+
                 setInterval(() => this.nextSlide(), 5000);
             },
 
@@ -402,7 +404,7 @@
                     <div class="error-container">
                         <i class="fa-solid fa-triangle-exclamation" style="font-size:3rem; margin-bottom:16px;"></i>
                         <h2>${msg}</h2>
-                        <a href="dashngo.html" style="margin-top:20px; color:var(--col-accent); font-weight:700;">Return to Dashboard</a>
+                        <a href="dashngo.php" style="margin-top:20px; color:var(--col-accent); font-weight:700;">Return to Dashboard</a>
                     </div>
                 `;
                 document.getElementById('actionBar').style.display = 'none';
@@ -414,10 +416,10 @@
                 document.getElementById('headerName').innerText = p.name || "Untitled Project";
                 document.getElementById('headerType').innerText = p.type || "Ecological Asset";
                 document.getElementById('headerId').innerText = p.id;
-                
+
                 const badge = document.getElementById('statusBadge');
                 badge.innerText = p.status;
-                
+
                 // Status Styling
                 if(p.status === 'Verified') {
                     badge.style.background = '#DCFCE7'; badge.style.color = '#14532D';
@@ -428,7 +430,7 @@
                     document.getElementById('btnMainAction').disabled = true;
                     document.getElementById('btnMainAction').style.opacity = 0.6;
                 }
-                
+
                 const date = p.date || new Date().toLocaleDateString();
                 document.getElementById('tlDate1').innerText = date;
                 document.getElementById('tlDate2').innerText = date;
@@ -439,7 +441,7 @@
                 const p = this.project;
                 document.getElementById('dispObj').innerText = p.objective || "No description provided.";
                 document.getElementById('dispDate').innerText = p.date || "N/A";
-                
+
                 // Dynamic Duration Logic (Project Type Check)
                 if (p.type.includes('Solar')) {
                     document.getElementById('dispDuration').innerText = (p.lifetime || 25) + " Years";
@@ -469,7 +471,7 @@
 
                 document.getElementById('dispLoc').innerText = locString;
                 document.getElementById('mapLabel').innerText = locString;
-                
+
                 // Set Map Source
                 const mapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
                 document.getElementById('mapFrame').src = mapUrl;
@@ -533,24 +535,24 @@
                 const track = document.getElementById('sliderTrack');
                 const dots = document.getElementById('sliderDots');
                 const p = this.project;
-                
+
                 let slides = [];
-                
+
                 // 1. Process 'files' object if it exists
                 if (p.files) {
                     // Filter out null/empty entries
                     const entries = Object.entries(p.files).filter(([key, val]) => val && val.name);
-                    
+
                     slides = entries.map(([key, file]) => {
                         // NOTE: In this demo env, we only have metadata (file names).
                         // We use high-quality Unsplash placeholders mapped to project type to ensure visuals don't break.
                         // In production, this would be: file.url
-                        let imgUrl = p.type.includes('Tree') 
-                            ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80' 
+                        let imgUrl = p.type.includes('Tree')
+                            ? 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80'
                             : 'https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80';
 
                         return {
-                            src: imgUrl, 
+                            src: imgUrl,
                             caption: file.name, // Display actual user filename
                             sub: `Uploaded Evidence: ${key.toUpperCase()}`
                         };
@@ -559,10 +561,10 @@
 
                 // 2. Fallback Safety (Never show empty slider)
                 if (slides.length === 0) {
-                    const defaultImg = p.type.includes('Tree') 
+                    const defaultImg = p.type.includes('Tree')
                         ? 'https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=1600&q=80'
                         : 'https://images.unsplash.com/photo-1594818379496-da1e345b0ded?auto=format&fit=crop&w=1600&q=80';
-                    
+
                     slides.push({
                         src: defaultImg,
                         caption: "Project Overview",
@@ -582,7 +584,7 @@
                     </div>
                 `).join('');
 
-                dots.innerHTML = slides.map((_, i) => 
+                dots.innerHTML = slides.map((_, i) =>
                     `<div class="slider-dot ${i===0?'active':''}" onclick="App.goToSlide(${i})"></div>`
                 ).join('');
             },
@@ -591,10 +593,10 @@
                 const track = document.getElementById('sliderTrack');
                 const dots = document.querySelectorAll('.slider-dot');
                 if(!track) return;
-                
+
                 this.sliderIndex = index;
                 track.style.transform = `translateX(-${index * 100}%)`;
-                
+
                 dots.forEach(d => d.classList.remove('active'));
                 if(dots[index]) dots[index].classList.add('active');
             },

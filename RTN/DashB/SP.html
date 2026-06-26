@@ -5,31 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>PRΛN | Upload Solar Protocol (Registry Grade)</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         /* ====================================================================
            1. SHARED DESIGN SYSTEM
            ==================================================================== */
         :root {
-            --col-primary: #14532D;      
-            --col-accent: #16A34A;       
+            --col-primary: #14532D;
+            --col-accent: #16A34A;
             --col-accent-hover: #15803D;
-            --col-surface: #F0FDF4;      
-            
+            --col-surface: #F0FDF4;
+
             --text-main: #022C22;
             --text-body: #374151;
             --text-muted: #64748B;
-            
+
             --glass-bg: rgba(255, 255, 255, 0.7);
             --glass-border: rgba(255, 255, 255, 0.6);
             --glass-blur: blur(20px);
             --shadow-float: 0 20px 40px -10px rgba(20, 83, 45, 0.08);
-            
+
             --radius-xl: 24px;
             --radius-lg: 16px;
             --radius-sm: 8px;
@@ -39,7 +39,7 @@
 
         /* --- RESET & BASE --- */
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-        
+
         body {
             font-family: 'Manrope', sans-serif;
             background: #F8FAFC;
@@ -87,7 +87,7 @@
             background: rgba(22, 163, 74, 0.1); border-radius: 50px; color: var(--col-primary); font-weight: 600; font-size: 0.9rem;
         }
         .user-avatar { width: 28px; height: 28px; background: var(--col-accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
-        
+
         /* --- LAYOUT --- */
         .app-shell {
             max-width: 1400px; margin: 0 auto; padding: 40px 20px;
@@ -102,7 +102,7 @@
             border: 1px solid var(--glass-border); border-radius: var(--radius-lg);
             padding: 30px; box-shadow: var(--shadow-float);
         }
-        
+
         /* --- STEPPER --- */
         .stepper { display: flex; flex-direction: column; gap: 0; position: relative; }
         .stepper::before {
@@ -143,12 +143,12 @@
         .widget-metric { margin-bottom: 15px; }
         .metric-val { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
         .metric-lbl { font-size: 0.8rem; opacity: 0.8; }
-        .live-badge { 
-            display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; 
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
             background: rgba(255,255,255,0.1); border-radius: 4px; font-size: 0.7rem; margin-top: 10px;
         }
         .pulse-dot { width: 6px; height: 6px; background: #93C5FD; border-radius: 50%; animation: pulse 2s infinite; }
-        
+
         /* --- FORM --- */
         .form-canvas {
             background: #ffffff; border-radius: var(--radius-xl); box-shadow: var(--shadow-float);
@@ -205,7 +205,7 @@
             box-shadow: 0 15px 30px -5px rgba(22, 163, 74, 0.4);
         }
         .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; box-shadow: none; transform: none; }
-        
+
         .fade-in { animation: fadeIn 0.5s ease forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
@@ -233,7 +233,7 @@
         input:checked + .slider:before { transform: translateX(20px); }
 
         .validation-alert { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; padding: 16px; border-radius: 12px; margin-bottom: 24px; font-size: 0.9rem; font-weight: 600; display: none; }
-        
+
         /* --- REVIEW COMPONENTS --- */
         .review-section { margin-bottom: 32px; }
         .review-section h3 { font-family: 'Space Grotesk'; font-size: 1.2rem; color: var(--col-primary); margin-bottom: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
@@ -250,7 +250,7 @@
         /* --- EVIDENCE UPLOAD & GALLERY --- */
         .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
         .doc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
-        
+
         .file-dropzone {
             border: 2px dashed #D1D5DB; border-radius: 16px; padding: 24px; text-align: center;
             transition: 0.3s; background: rgba(249, 250, 251, 0.5); cursor: pointer;
@@ -258,7 +258,7 @@
         }
         .file-dropzone:hover { background: #ECFDF5; border-color: var(--col-accent); }
         .file-dropzone input { position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-        
+
         .zone-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; color: var(--col-accent); }
         .zone-text { font-size: 0.85rem; color: var(--text-body); font-weight: 600; line-height: 1.3;}
         .zone-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block; }
@@ -287,11 +287,11 @@
         .gallery-nav-btn:hover { background: #FFFFFF; transform: scale(1.1); color: var(--col-accent); }
         .gallery-nav-btn.left { left: 16px; }
         .gallery-nav-btn.right { right: 16px; }
-        
+
         .gallery-preview-wrapper {
-            width: 100%; height: 350px; 
-            border-radius: 12px; 
-            background: #F8FAFC; 
+            width: 100%; height: 350px;
+            border-radius: 12px;
+            background: #F8FAFC;
             display: flex; align-items: center; justify-content: center;
             overflow: hidden;
             border: 1px solid #E2E8F0;
@@ -381,7 +381,7 @@
         .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
         .footer-links a { color: var(--text-body); font-size: 0.95rem; transition: color 0.2s; text-decoration: none; }
         .footer-bottom { display: flex; justify-content: space-between; align-items: center; padding-top: 32px; border-top: 1px solid rgba(22, 163, 74, 0.1); font-size: 0.9rem; color: var(--text-body); flex-wrap: wrap; gap: 16px;}
-        
+
         /* --- RESPONSIVE POLISH --- */
         @media(max-width: 1024px) {
             .app-shell { grid-template-columns: 1fr; padding: 20px; }
@@ -426,8 +426,8 @@
     <nav class="glass-nav">
         <a href="../../index.html" class="nav-logo"><span>PRΛN</span></a>
         <div class="nav-right">
-            <a href="dashngo.html" class="nav-link">Dashboard</a>
-            <a href="dashngo.html" class="nav-link">Projects</a>
+            <a href="dashngo.php" class="nav-link">Dashboard</a>
+            <a href="dashngo.php" class="nav-link">Projects</a>
             <div class="user-pill">
                 <div class="user-avatar">GE</div>
                 GreenEarth NGO
@@ -436,7 +436,7 @@
     </nav>
 
     <main class="app-shell">
-        
+
         <aside class="sidebar-sticky">
             <div class="progress-card">
                 <div style="font-family:'Space Grotesk'; font-weight:700; color:var(--col-primary); margin-bottom:20px; text-transform:uppercase; letter-spacing:1px; font-size:0.8rem;">Protocol Steps</div>
@@ -462,8 +462,8 @@
                 <i class="fa-solid fa-triangle-exclamation"></i> <span id="alertMsg">Please complete all mandatory fields.</span>
             </div>
 
-            <form id="projectForm" onsubmit="return false;">
-                
+            <form id="projectForm" action="submit_project.php" method="POST" enctype="multipart/form-data">
+
                 <div id="stepContainer" class="fade-in"></div>
 
                 <div class="form-footer">
@@ -482,11 +482,11 @@
             <a href="../../index.html" class="nav-logo"><span>PRΛN</span></a>
             <br><br>
           <p style="color:var(--text-muted); line-height:1.6; font-size:0.95rem; max-width:300px;">
-            The world's first transparent, blockchain-verified ecological ledger. 
+            The world's first transparent, blockchain-verified ecological ledger.
             Connecting capital to ground-truth data.
           </p>
         </div>
-        
+
         <div class="footer-col">
           <h4 class="footer-heading">Platform</h4>
           <ul class="footer-links">
@@ -508,7 +508,7 @@
           <ul class="footer-links">
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Compliance</a></li>
+            <li><a href="../../Compliance.html">Compliance</a></li>
           </ul>
         </div>
       </div>
@@ -526,7 +526,7 @@
      */
     const App = {
         // TESTING MODE FLAG: Set to true to bypass strict validation blocking during dev/testing.
-        TESTING_MODE: true,
+        TESTING_MODE: false,
 
         state: {
             step: 1,
@@ -613,13 +613,13 @@
                         draftPdd: null, finalPdd: null, monitoringPlan: null, emissionCalc: null,
                         smartMeter: null, dpr: null, sld: null, layout: null, modData: null, invData: null,
                         commCert: null, netMeterApp: null, elecBill: null, consent: null, epc: null,
-                        genEst: null, installRep: null, omPlanDoc: null, 
+                        genEst: null, installRep: null, omPlanDoc: null,
                         ceig: null, discomApp: null, openAccess: null, batteryDoc: null, structural: null, leaseDoc: null
                     }
                 }
             }
         },
-        
+
         user: null,
 
         steps: [
@@ -651,7 +651,7 @@
             if (this.state.step < 5) {
                 const btn = document.getElementById('btnNext');
                 btn.innerHTML = 'Saving...';
-                
+
                 setTimeout(() => {
                     this.state.step++;
                     this.renderStepper();
@@ -710,7 +710,7 @@
                 check(d.identity.developerOrg, "Developer Organization");
                 check(d.identity.contactName, "Contact Person");
                 check(d.identity.startDate, "Project Start Date");
-            } 
+            }
             else if (this.state.step === 2) {
                 check(d.location.installType, "Installation Type");
                 check(d.location.latitude, "Latitude");
@@ -727,11 +727,11 @@
                 // Visuals (Soft enforcement)
                 if (!d.files.visual.wide) missing.push("Installation Wide Shot");
                 if (!d.files.visual.inverter) missing.push("Inverter / Meter Photo");
-                
+
                 reqDocs.forEach(doc => {
                     if (!d.files.docs[doc.key]) missing.push(doc.label);
                 });
-                
+
                 if (missing.length > 0) isValid = false;
             }
 
@@ -744,7 +744,7 @@
         getRequiredDocuments() {
             const loc = this.state.data.location;
             const tech = this.state.data.technical;
-            
+
             let docs = [
                 { key: 'dpr', label: 'Detailed Project Report (DPR)' },
                 { key: 'sld', label: 'Single Line Diagram (SLD)' },
@@ -784,7 +784,7 @@
                 this.state.data.technical.capacityMW = mw || '';
                 this.state.data.technical.capacityKW = kw || '';
             }
-            
+
             // Auto-estimate generation if blank
             if(!this.state.data.technical.annualGenMWh && kw > 0) {
                 this.state.data.technical.annualGenMWh = (kw * 1.45).toFixed(2);
@@ -816,7 +816,7 @@
 
             const elImp = document.getElementById('dispImpact');
             const elGen = document.getElementById('dispGen');
-            
+
             if(elImp) elImp.innerText = estCo2;
             if(elGen) elGen.innerText = mwh.toFixed(1);
         },
@@ -830,9 +830,9 @@
                     <span class="step-label">${s.label}</span>
                 </div>
             `).join('');
-            
+
             document.getElementById('btnPrev').style.visibility = this.state.step === 1 ? 'hidden' : 'visible';
-            
+
             const btnNext = document.getElementById('btnNext');
             if (this.state.step === 5) {
                 btnNext.innerHTML = 'Submit Protocol';
@@ -844,7 +844,7 @@
         renderForm() {
             const container = document.getElementById('stepContainer');
             container.classList.remove('fade-in');
-            void container.offsetWidth; 
+            void container.offsetWidth;
             container.classList.add('fade-in');
 
             let html = '';
@@ -929,7 +929,7 @@
                             <input type="date" value="${d.identity.commissioningDate}" oninput="App.bind('identity.commissioningDate', this.value)">
                         </div>
                     </div>
-                    
+
                     <div class="input-row">
                         <div class="field">
                             <label>Crediting Period Start</label>
@@ -1034,7 +1034,7 @@
                             <input type="number" step="0.01" value="${d.location.roofArea}" oninput="App.bind('location.roofArea', this.value)">
                         </div>
                     </div>
-                    
+
                     <div class="input-row">
                         <div class="field">
                             <label>DISCOM / Utility Name</label>
@@ -1216,7 +1216,7 @@
             else if (this.state.step === 4) {
                 const reqDocs = this.getRequiredDocuments();
                 const reqDocKeys = reqDocs.map(r => r.key);
-                
+
                 const allDocs = [
                     { key: 'draftPdd', label: 'Draft PDD' },
                     { key: 'finalPdd', label: 'Final PDD' },
@@ -1244,11 +1244,11 @@
                     { key: 'leaseDoc', label: 'Land Lease Documents' }
                 ];
 
-                const mandatoryDocsHtml = allDocs.filter(doc => reqDocKeys.includes(doc.key)).map(doc => 
+                const mandatoryDocsHtml = allDocs.filter(doc => reqDocKeys.includes(doc.key)).map(doc =>
                     this.renderDocDropzone(doc.key, doc.label, true)
                 ).join('');
 
-                const optionalDocsHtml = allDocs.filter(doc => !reqDocKeys.includes(doc.key)).map(doc => 
+                const optionalDocsHtml = allDocs.filter(doc => !reqDocKeys.includes(doc.key)).map(doc =>
                     this.renderDocDropzone(doc.key, doc.label, false)
                 ).join('');
 
@@ -1257,7 +1257,7 @@
                         <h1 class="form-title">Digital Evidence</h1>
                         <p class="form-sub">Upload visual proofs, operational data, and registry documents.</p>
                     </div>
-                    
+
                     <h3 style="font-family:'Space Grotesk'; margin-bottom:16px; color:var(--col-primary);">Section A. Visual Evidence</h3>
                     <div class="evidence-grid">
                         ${this.renderVisualDropzone('wide', 'Installation Wide Shot', '🏗️', true)}
@@ -1265,7 +1265,7 @@
                         ${this.renderVisualDropzone('inverter', 'Inverter / Meter Photo', '⚡', true)}
                         ${this.renderVisualDropzone('site', 'Site Overview / Mounting', '🏭', false)}
                     </div>
-                    
+
                     ${this.renderPlantationGallery()}
 
                     <h3 style="font-family:'Space Grotesk'; margin:40px 0 16px; color:var(--col-primary);">Section C & D. Required Documents <span class="req">*</span></h3>
@@ -1289,12 +1289,12 @@
                 const mwh = parseFloat(d.technical.annualGenMWh) || 0;
                 const ef = parseFloat(d.technical.baselineEF) || 0.82;
                 const estCarb = (mwh * ef).toFixed(2);
-                
+
                 // Silent validation check for checklist
                 const isIdValid = !!(d.identity.projectName && d.identity.developerOrg && d.identity.startDate);
                 const isLocValid = !!(d.location.installType && d.location.latitude && d.location.pin);
                 const isTechValid = !!(d.technical.capacityKW && d.technical.annualGenMWh);
-                
+
                 let isDocsValid = !!(d.files.visual.wide && d.files.visual.inverter);
                 this.getRequiredDocuments().forEach(doc => { if(!d.files.docs[doc.key]) isDocsValid = false; });
 
@@ -1307,7 +1307,7 @@
                     </div>
 
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px; padding:30px; margin-bottom:30px;">
-                        
+
                         <div class="review-section">
                             <h3>1. Project Identity</h3>
                             <div class="review-grid">
@@ -1341,7 +1341,7 @@
                                 <div class="review-item"><span class="review-lbl">Baseline Emission Factor</span><span class="review-val">${d.technical.baselineEF} ${d.technical.baselineEFUnit}</span></div>
                             </div>
                         </div>
-                        
+
                         <div class="review-section">
                             <h3>4. Digital Evidence</h3>
                             <div class="review-grid">
@@ -1380,7 +1380,7 @@
 
                     <div class="field full-span" style="margin-top: 16px;">
                         <label class="consent-label">
-                             <input type="checkbox" id="termsConsent" onchange="App.checkFinalForm()" style="width:24px; height:24px; accent-color:var(--col-primary); flex-shrink:0; cursor: pointer;">
+                             <input type="checkbox" id="termsConsent" name="termsConsent" onchange="App.checkFinalForm()" style="width:24px; height:24px; accent-color:var(--col-primary); flex-shrink:0; cursor: pointer;">
                             <span style="font-size:0.95rem; line-height:1.5; color:var(--text-body); font-weight: 500;">
                                 I certify that this solar asset is real, operational, and accurately described. I allow BlueCred to query satellite data for irradiance verification.
                             </span>
@@ -1423,7 +1423,7 @@
         },
         buildDropzoneHtml(type, key, label, icon, file, reqHtml) {
             let content = `
-                <input type="file" onchange="App.handleFileSelect(this, '${type}', '${key}')">
+                <input type="file" name="${key}" onchange="App.handleFileSelect(this, '${type}', '${key}')">
                 <span class="zone-icon" style="font-size:1.5rem;">${icon}</span>
                 <span class="zone-text">${label} ${reqHtml}</span>
             `;
@@ -1432,7 +1432,7 @@
                 zoneStyle += 'background: #ECFDF5; border-color: var(--col-accent);';
                 content += `
                     <div class="file-pill" title="${file.name}">
-                        <span>${file.name}</span> 
+                        <span>${file.name}</span>
                         <span class="remove-file" onclick="App.removeFile(event, '${type}', '${key}')">×</span>
                     </div>
                 `;
@@ -1447,7 +1447,7 @@
             }
         },
         removeFile(e, type, key) {
-            e.stopPropagation(); 
+            e.stopPropagation();
             this.state.data.files[type][key] = null;
             this.renderForm();
         },
@@ -1456,13 +1456,13 @@
         renderPlantationGallery() {
             const gallery = this.state.data.files.visual.projectGallery;
             const maxFiles = 15;
-            
+
             let galleryHtml = '';
 
             if (!gallery || gallery.length === 0) {
                 galleryHtml = `
                     <div class="file-dropzone" style="grid-column: 1 / -1; padding: 40px; margin: 16px 0 32px 0; border-width: 2px;" onclick="document.getElementById('galleryInput').click()">
-                        <input type="file" id="galleryInput" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
+                        <input type="file" id="galleryInput" name="galleryInput" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
                         <span class="zone-icon" style="font-size:2.5rem; margin-bottom:16px; color:var(--col-primary);"><i class="fa-regular fa-images"></i></span>
                         <span class="zone-text" style="font-size:1.1rem;">Project Media Gallery</span>
                         <span class="zone-sub" style="font-size:0.95rem;">Upload all solar project photos & videos</span>
@@ -1474,7 +1474,7 @@
                 const currentMedia = gallery[currentIndex];
                 const isVideo = currentMedia.type.startsWith('video/');
 
-                const previewHtml = isVideo 
+                const previewHtml = isVideo
                     ? `<video src="${currentMedia.preview}" controls style="width:100%; height:100%; object-fit:contain;"></video>`
                     : `<img src="${currentMedia.preview}" style="width:100%; height:100%; object-fit:contain;">`;
 
@@ -1485,21 +1485,21 @@
                             <div class="sc-subtitle" style="font-weight:600;">${gallery.length} / ${maxFiles} items</div>
                         </div>
                         <div class="sc-body" style="position:relative; text-align:center; padding: 24px;">
-                            
+
                             <div class="gallery-preview-wrapper">
                                 ${previewHtml}
                             </div>
-                            
+
                             ${gallery.length > 1 ? `
                                 <button type="button" class="gallery-nav-btn left" onclick="App.prevGalleryItem(event)" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" class="gallery-nav-btn right" onclick="App.nextGalleryItem(event)" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
                             ` : ''}
-                            
+
                             <div class="gallery-controls-wrapper">
                                 <button type="button" class="btn-gallery-remove" onclick="App.removeGalleryItem(${currentIndex})">
                                     <i class="fa-solid fa-trash-can"></i> Remove
                                 </button>
-                                
+
                                 <div style="font-size:0.95rem; font-weight:700; color:var(--text-main); flex-grow: 1;">
                                     ${currentIndex + 1} of ${gallery.length}
                                 </div>
@@ -1509,7 +1509,7 @@
                                         <button type="button" class="btn-gallery-add" onclick="document.getElementById('galleryInputMore').click()">
                                             <i class="fa-solid fa-cloud-arrow-up"></i> Add Another
                                         </button>
-                                        <input type="file" id="galleryInputMore" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
+                                        <input type="file" id="galleryInputMore" name="galleryInputMore" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
                                     </div>
                                 ` : `
                                     <span style="font-size:0.85rem; color:#F59E0B; font-weight:600; padding:8px 16px; background: #FFFBEB; border-radius: 50px; border: 1px solid #FDE68A;">Maximum 15 files reached</span>
@@ -1541,10 +1541,10 @@
 
             files.forEach(file => {
                 if (gallery.length >= maxFiles) return;
-                
+
                 const isImage = file.type.startsWith('image/');
                 const isVideo = file.type.startsWith('video/');
-                
+
                 if (isImage || isVideo) {
                     gallery.push({
                         id: 'gal_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
@@ -1558,15 +1558,15 @@
             });
 
             if (added > 0) {
-                this.state.galleryIndex = gallery.length - 1; 
-                this.renderForm(); 
+                this.state.galleryIndex = gallery.length - 1;
+                this.renderForm();
             }
         },
 
         removeGalleryItem(index) {
             const gallery = this.state.data.files.visual.projectGallery;
             if (index >= 0 && index < gallery.length) {
-                URL.revokeObjectURL(gallery[index].preview); 
+                URL.revokeObjectURL(gallery[index].preview);
                 gallery.splice(index, 1);
                 if (this.state.galleryIndex >= gallery.length) {
                     this.state.galleryIndex = Math.max(0, gallery.length - 1);
@@ -1596,60 +1596,63 @@
         // --- SUBMIT LOGIC ---
         submit() {
             const btn = document.getElementById('btnNext');
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
-            btn.style.opacity = '0.7';
-            btn.disabled = true;
-            
-            // Construct Expanded Project Object
-            const newProject = {
-                id: 'SOL-' + Math.floor(Math.random() * 10000 + 1000),
-                name: this.state.data.identity.projectName || "Untitled Solar Project",
-                type: "Solar Project",
-                status: "Submitted",
-                date: new Date().toLocaleDateString(),
-                capacity: this.state.data.technical.capacityKW + " kW",
-                fullData: this.state.data
-            };
+            if(btn) {
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+                btn.style.opacity = '0.7';
+                btn.disabled = true;
+            }
 
-            setTimeout(() => {
-                const currentProjects = JSON.parse(localStorage.getItem('blueCredProjects') || '[]');
-                currentProjects.unshift(newProject);
-                localStorage.setItem('blueCredProjects', JSON.stringify(currentProjects));
+            // Inject protocol data JSON
+            let hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'protocol_data';
+            hiddenInput.value = JSON.stringify(this.state.data);
+            document.getElementById('projectForm').appendChild(hiddenInput);
 
-                const sidebar = document.querySelector('.sidebar-sticky');
-                const shell = document.querySelector('.app-shell');
-                const formFooter = document.querySelector('.form-footer');
+            // Inject protocol type
+            let typeInput = document.createElement('input');
+            typeInput.type = 'hidden';
+            typeInput.name = 'protocol_type';
+            typeInput.value = 'SOLAR';
+            document.getElementById('projectForm').appendChild(typeInput);
 
-                if(sidebar) sidebar.style.display = 'none';
-                if(shell) shell.classList.add('full-width');
-                if(formFooter) formFooter.style.display = 'none';
+            document.getElementById('projectForm').submit();
+        }
+    };
 
-                const container = document.getElementById('stepContainer');
+
+        // Handle success redirect
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === '1') {
+            const sidebar = document.querySelector('.sidebar-sticky');
+            const shell = document.querySelector('.app-shell');
+            const formFooter = document.querySelector('.form-footer');
+
+            if(sidebar) sidebar.style.display = 'none';
+            if(shell) shell.classList.add('full-width');
+            if(formFooter) formFooter.style.display = 'none';
+
+            const container = document.getElementById('stepContainer');
+            if(container) {
                 container.innerHTML = `
                     <div style="text-align:center; padding:100px 20px; animation:fadeIn 0.8s; min-height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
                         <div style="width:80px; height:80px; background:#DBEAFE; color:#2563EB; border-radius:50%; font-size:40px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
                             <i class="fa-solid fa-check"></i>
                         </div>
-                        <h1 class="form-title" style="margin-bottom:12px;">Solar Project Submitted</h1>
-                        <p class="form-sub" style="max-width:500px;">Your energy asset has been queued for irradiance verification.</p>
-                        
+                        <h1 class="form-title" style="margin-bottom:12px;">Project Submitted</h1>
+                        <p class="form-sub" style="max-width:500px;">Your project has been queued for verification.</p>
                         <p style="margin-top:40px; color:var(--text-muted); font-size:0.9rem;">
                             <i class="fa-solid fa-spinner fa-spin"></i> Redirecting to Dashboard...
                         </p>
                     </div>
                 `;
-
-                this.scrollToStepTop();
-
                 setTimeout(() => {
-                    window.location.href = 'dashngo.html';
-                }, 2000);
-
-            }, 1500);
+                    window.location.href = 'dashngo.php';
+                }, 3000);
+            }
         }
-    };
 
-    App.init();
+    if (urlParams.get('success') !== '1') App.init();
 </script>
    <script>
 document.addEventListener("keydown", function(e) {

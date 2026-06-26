@@ -63,8 +63,8 @@ function postStringOrNull(string $key, int $maxLen = 5000): ?string
         return null;
     }
 
-    if (mb_strlen($value) > $maxLen) {
-        $value = mb_substr($value, 0, $maxLen);
+    if (strlen($value) > $maxLen) {
+        $value = substr($value, 0, $maxLen);
     }
 
     return $value;
@@ -185,6 +185,7 @@ $designation = postStringOrNull('designation', 150);
 $gender = postStringOrNull('gender', 50);
 $person_email = postStringOrNull('person_email', 255);
 $person_phone = postStringOrNull('person_phone', 20);
+$password = postStringOrNull('password', 255);
 
 $work_areas = postStringOrNull('work_areas', 1000);
 $other_work_area = postStringOrNull('other_work_area', 255);
@@ -212,6 +213,7 @@ $terms_consent = checkboxInt('terms_consent');
 
 // ================== DATA ARRAY ==================
 $data = [
+    null,
     $ngo_name,
     $registration_type,
     $other_registration_type,
@@ -254,9 +256,46 @@ $data = [
 ];
 
 try {
+    $accountEmail = $person_email ?: $org_email;
+    if ($ngo_name === null || $accountEmail === null || $password === null) {
+        failAndRedirect('NGO name, contact email, and password are required.');
+    }
+
+    if (!filter_var($accountEmail, FILTER_VALIDATE_EMAIL)) {
+        failAndRedirect('Please enter a valid contact email.');
+    }
+
+    if (strlen($password) < 8) {
+        failAndRedirect('Password must be at least 8 characters.');
+    }
+
+    if (pran_email_exists($conn, $accountEmail)) {
+        failAndRedirect('This email address is already registered. Please log in instead.');
+    }
+
+    if ($terms_consent !== 1) {
+        failAndRedirect('Please accept the terms.');
+    }
+
+    $conn->begin_transaction();
+
+    $entityType = 'NGO';
+    $ledgerId = pran_generate_ledger_id($entityType, $state);
+    $passwordHash = password_hash($password, PASSWORD_DEFAULT);
+    $displayName = (string)$ngo_name;
+
+    $userStmt = $conn->prepare(
+        'INSERT INTO users (email, password_hash, display_name, entity_type, ledger_id)
+         VALUES (?, ?, ?, ?, ?)'
+    );
+    $userStmt->bind_param('sssss', $accountEmail, $passwordHash, $displayName, $entityType, $ledgerId);
+    $userStmt->execute();
+    $user_id = $conn->insert_id;
+    $userStmt->close();
+
     // ================== STEP 1: INSERT MAIN DATA ==================
     $sql = "INSERT INTO ngos (
-        ngo_name, registration_type, other_registration_type, registration_number, registration_date, ngo_pan,
+        user_id, ngo_name, registration_type, other_registration_type, registration_number, registration_date, ngo_pan,
         darpan_id, website, registered_address, city, state, pincode, org_email, org_phone,
         authorized_person, designation, gender, person_email, person_phone,
         work_areas, other_work_area, operational_regions, num_operational_states, operational_states_names,
@@ -266,9 +305,11 @@ try {
         vision_mission, achievements, terms_consent
     ) VALUES (" . rtrim(str_repeat('?,', count($data)), ',') . ")";
 
+    $data[0] = $user_id;
+
     $stmt = $conn->prepare($sql);
     $types = getBindTypes($data);
-    $stmt->bind_param($types, ...$data);
+    pran_bind_params($stmt, $types, $data);
     $stmt->execute();
 
     $ngo_id = $conn->insert_id;
@@ -359,9 +400,28 @@ try {
     $update->execute();
     $update->close();
 
+    $linkUser = $conn->prepare('UPDATE users SET entity_ref_id = ? WHERE id = ?');
+    $linkUser->bind_param('ii', $ngo_id, $user_id);
+    $linkUser->execute();
+    $linkUser->close();
+
+    pran_notify_team(
+        $conn,
+        'REGISTRATION_KYC',
+        '[Registration KYC] NGO - ' . (string)$ngo_name,
+        "REQUEST DETAILS\nType: NGO Registration\nLedger ID: {$ledgerId}\n\nUSER DETAILS\nEntity: " . (string)$ngo_name . "\nEmail: {$accountEmail}\nPhone: " . (string)$person_phone,
+        'ngos',
+        $ngo_id
+    );
+
+    $conn->commit();
+
     header('Location: NGOregister.html?success=1');
     exit();
 } catch (Throwable $e) {
+    if (isset($conn) && $conn instanceof mysqli) {
+        $conn->rollback();
+    }
     error_log('NGO registration failed: ' . $e->getMessage());
     failAndRedirect('Submission failed. Please try again.');
 } finally {

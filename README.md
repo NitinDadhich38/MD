@@ -15,7 +15,7 @@ This repo starts from the audited `techzedd/codepran` static HTML/PHP codebase a
 4. Import `database/schema.sql` into the existing PRAN database.
 5. Confirm the existing `ngos` table is still present before using `RTN/register_entity.php`.
 
-## Implemented Foundation
+## Implemented Scope
 
 - Removed committed production DB credentials from `RTN/register_entity.php`.
 - Added shared PHP bootstrap/config/session/database helpers in `RTN/includes/bootstrap.php`.
@@ -23,14 +23,15 @@ This repo starts from the audited `techzedd/codepran` static HTML/PHP codebase a
 - Added `RTN/Login.html`, copied from the existing account-page visual pattern.
 - Wired visible login links to `RTN/Login.html` / `Login.html`.
 - Added MySQL schema for users, marketplace, compliance, requests, and notifications.
+- Added password-backed NGO, corporate buyer, community, institute, municipal, and compliance entity registrations.
+- Added project submission handling from the dashboard protocol forms.
+- Added marketplace rendering from approved database projects, while preserving the legacy PRAN project pages as fallbacks.
+- Added logged-in buy request capture with admin-side status updates.
+- Added admin review queues for KYC, project approval, buy requests, compliance service requests, manual assessments, and trade facilitation.
+- Added compliance landing, compliance entity dashboard, compliance document upload, service requests, manual assessment visibility, and trade facilitation requests.
 
-## Not Yet Implemented
+## Deployment Notes
 
-The next slices from the guide are the specific registration backends and dashboard data wiring:
-
-- corporate buyer registration
-- community/institute/municipal registration
-- project protocol submissions
-- admin review console
-- marketplace database rendering
-- compliance landing and compliance entity registration
+- The internal V3 build guide is intentionally ignored and should not be committed.
+- Shared hosting must support `mysqli`, sessions, file uploads, and PHP `mail()` for best-effort team notifications.
+- Upload folders are created under `uploads/` at runtime and should remain writable by PHP.

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#F0FDF4">
     <title>Register Entity | PRΛN</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -22,7 +22,7 @@
             --primary-glow: #34D399;    /* Emerald 400 */
             --accent-teal:  #0D9488;    /* Teal 600 */
             --accent-sky:   #0EA5E9;    /* Sky 500 */
-            
+
             /* Surfaces */
             --bg-canvas: #F0FDF4;       /* Mint Cream */
             --surface-polymer: rgba(255, 255, 255, 0.75);
@@ -66,7 +66,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            padding-top: var(--nav-height); 
+            padding-top: var(--nav-height);
             display: flex;
             flex-direction: column;
         }
@@ -101,7 +101,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            z-index: 1002; 
+            z-index: 1002;
             text-decoration: none;
         }
         .nav-logo::after {
@@ -195,7 +195,7 @@
             z-index: 2;
             animation: fadeDown 0.8s ease-out;
         }
-        
+
         .page-title {
             font-family: var(--font-display);
             font-size: 3rem;
@@ -207,7 +207,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         .page-subtitle {
             font-family: var(--font-body);
             font-size: 1.125rem;
@@ -258,7 +258,7 @@
             position: relative;
             box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
         }
-        
+
         .progress-title {
             font-family: var(--font-display);
             font-size: 0.85rem;
@@ -303,9 +303,9 @@
             transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-        .step-label { 
-            font-size: 0.95rem; 
-            font-weight: 600; 
+        .step-label {
+            font-size: 0.95rem;
+            font-weight: 600;
             transition: 0.3s;
             font-family: var(--font-body);
         }
@@ -338,7 +338,7 @@
             animation: floatUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .section-animate.active { display: block; }
-        
+
         @keyframes floatUp {
             from { opacity: 0; transform: translateY(20px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -369,9 +369,9 @@
             margin-bottom: 24px;
         }
         .full-width { grid-column: span 2; }
-        
+
         .field-wrapper { position: relative; display: flex; flex-direction: column; gap: 8px; }
-        
+
         label {
             font-size: 0.9rem;
             font-weight: 600;
@@ -431,7 +431,7 @@
             border-color: var(--primary-main);
         }
         .file-dropzone input { position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-        
+
         .zone-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; color: var(--primary-main); }
         .zone-text { font-size: 0.9rem; color: var(--text-body); font-weight: 500; }
         .file-pill {
@@ -472,7 +472,7 @@
             padding-top: 20px;
             border-top: 1px solid #F3F4F6;
         }
-        
+
         .btn {
             padding: 16px 36px;
             border-radius: 12px;
@@ -486,7 +486,7 @@
         }
         .btn-ghost { background: #e6fced; color: var(--text-heading); }
         .btn-ghost:hover { background: #F3F4F6; color: var(--text-heading); }
-        
+
         .btn-ghost1 { background: #e6fced; margin-top: auto; margin-left:auto; margin-right: auto; color: var(--text-heading); }
 
         .btn-primary {
@@ -598,12 +598,12 @@
             .glass-footer { padding: 60px 30px 30px; }
 
             .main-interface { grid-template-columns: 1fr; min-height: auto; }
-            
+
             /* Responsive Sidebar with Glass Scroll */
-            .sidebar { 
-                flex-direction: row; 
-                overflow-x: auto; 
-                padding: 24px; 
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 24px;
                 gap: 0;
                 /* Horizontal gradients for mobile */
                 background: linear-gradient(to right, rgba(52, 211, 153, 0.1), rgba(13, 148, 136, 0.05), rgba(255,255,255,0.4));
@@ -627,7 +627,7 @@
         /* Validation Shake */
         @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-4px);} 75% {transform: translateX(4px);} }
         .error-shake { animation: shake 0.3s ease-in-out; border-color: #EF4444 !important; background: #FEF2F2 !important; }
-        
+
         /* Generative Background (Layer 0) */
         #bioCanvas {
             position: fixed;
@@ -636,7 +636,7 @@
             pointer-events: none;
         }
 
-        
+
         .social{
       display:flex;
       gap:20px;
@@ -858,17 +858,17 @@ input[type="checkbox"]:focus-visible + span {
     </nav>
 
     <div class="app-container">
-        
+
         <header class="page-header">
             <h1 class="page-title">NGO Registration</h1>
             <p class="page-subtitle">
-                Complete the onboarding flow to register your entity on the PRΛN Ledger. 
+                Complete the onboarding flow to register your entity on the PRΛN Ledger.
                 Verified accounts gain access to global green finance and transparent carbon tracking.
             </p>
         </header>
 
         <main class="main-interface">
-            
+
             <aside class="sidebar">
                 <div class="progress-title">Registration Flow</div>
                 <div class="steps-list">
@@ -944,7 +944,7 @@ input[type="checkbox"]:focus-visible + span {
                                 <input type="text" id="ngoPan" name="ngo_pan" placeholder="AAAAA0000A" maxlength="10" style="text-transform:uppercase" required>
                             </div>
                         </div>
-                        
+
                         <div class="input-grid">
                              <div class="field-wrapper">
                                 <label for="darpanId">NGO Darpan ID</label>
@@ -1028,10 +1028,10 @@ input[type="checkbox"]:focus-visible + span {
                         </div>
                         </div>
 
-                        
+
 
                         <h3 style="font-size:1.1rem; font-weight:700; margin-bottom:20px; color:var(--primary-dark);">Authorized Person Name</h3>
-                        
+
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="authorizedPerson" class="required">Full Name</label>
                             <input type="text" id="authorizedPerson" name="authorized_person" required placeholder="Full name of authorized person">
@@ -1061,6 +1061,10 @@ input[type="checkbox"]:focus-visible + span {
     <div class="field-wrapper">
         <label for="authPhone" class="required">Mobile Number (Person)</label>
         <input type="tel" id="authPhone" name="person_phone" required maxlength="10" placeholder="9876543210">
+    </div>
+    <div class="field-wrapper">
+        <label for="accountPassword" class="required">Account Password</label>
+        <input type="password" id="accountPassword" name="password" minlength="8" required placeholder="Minimum 8 characters">
     </div>
 </div>
 
@@ -1093,7 +1097,7 @@ input[type="checkbox"]:focus-visible + span {
                                 <div class="chip" data-val="disaster">Disaster Relief</div>
                                 <div class="chip" data-val="other">Other</div>
                             </div>
-                            <input type="hidden" id="workAreasInput" name="work_areas"> 
+                            <input type="hidden" id="workAreasInput" name="work_areas">
                             <div class="conditional-input" id="otherWorkContainer">
                                 <input type="text" id="otherWorkArea" name="other_work_area" placeholder="Specify Work Areas...">
                             </div>
@@ -1197,7 +1201,7 @@ input[type="checkbox"]:focus-visible + span {
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="input-grid">
                              <div class="field-wrapper">
                                 <label>12A Number (Optional)</label>
@@ -1307,7 +1311,7 @@ input[type="checkbox"]:focus-visible + span {
                             We’ve received your submission, and our team will carefully review your details.
 Expect an update or follow-up within 3–5 business days.
                         </p>
-                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='TP.html'">Return to Homepage</button>
+                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='Login.html'">Return to Homepage</button>
                     </div>
 
                 </form>
@@ -1327,11 +1331,11 @@ Expect an update or follow-up within 3–5 business days.
             <a href="MainPage.html" class="nav-logo"><span>PRΛN</span></a>
             <br>
           <p>
-            The world's first transparent, blockchain-verified ecological ledger. 
+            The world's first transparent, blockchain-verified ecological ledger.
             Connecting capital to ground-truth data for a greener planet.
           </p>
         </div>
-        
+
         <div class="footer-col">
           <h4 class="footer-heading">Platform</h4>
           <ul class="footer-links">
@@ -1358,7 +1362,7 @@ Expect an update or follow-up within 3–5 business days.
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
             <li><a href="#">Cookie Policy</a></li>
-            <li><a href="#">Compliance</a></li>
+            <li><a href="../Compliance.html">Compliance</a></li>
           </ul>
         </div>
       </div>
@@ -1435,7 +1439,7 @@ Expect an update or follow-up within 3–5 business days.
                 this.y = Math.random() * canvas.height;
                 this.vx = (Math.random() - 0.5) * 0.5;
                 this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 150 + 50; 
+                this.size = Math.random() * 150 + 50;
                 this.color = Math.random() > 0.5 ? 'rgba(16, 185, 129, 0.03)' : 'rgba(13, 148, 136, 0.03)';
             }
             update() {
@@ -1475,14 +1479,14 @@ Expect an update or follow-up within 3–5 business days.
     document.addEventListener('DOMContentLoaded', () => {
         initChips();
         initFileUploads();
-        // Optional: restoreDraft(); 
+        // Optional: restoreDraft();
         updateUI();
     });
 
     function updateUI() {
         // Toggle Content
         document.querySelectorAll('.section-animate').forEach(el => el.classList.remove('active'));
-        
+
         if(currentStep > totalSteps) {
             document.getElementById('stepSuccess').classList.add('active');
             document.getElementById('actionControls').style.display = 'none';
@@ -1534,7 +1538,7 @@ function nextStep() {
 
     // }
 }
-		
+
     function prevStep() {
         if(currentStep > 1) {
             currentStep--;
@@ -1550,7 +1554,7 @@ function submitForm() {
 
     // TRIGGER BACKEND SUBMISSION
     const form = document.getElementById('climateForm');
-    
+
     // We capture data for local display before the page redirects or submits
     const orgName = document.getElementById('ngoName').value || "Green Earth Foundation";
     const rawType = document.getElementById('registrationType').value;
@@ -1558,7 +1562,7 @@ function submitForm() {
 
     const ngoData = {
         name: orgName,
-        type: finalType || "Society", 
+        type: finalType || "Society",
         state: document.getElementById('state').value || "rajasthan",
         city: document.getElementById('city').value || "Jaipur",
         id: document.getElementById('registrationNumber').value || "RJ-2025-X99",
@@ -1577,7 +1581,7 @@ function submitForm() {
     // Submit the real form to PHP
     form.submit();
 
-    // Success UI handling (usually for AJAX, but since we are submitting a traditional form, 
+    // Success UI handling (usually for AJAX, but since we are submitting a traditional form,
     // the PHP script should handle the redirect. Adding logic here just in case of JS intercept).
     /*
     setTimeout(() => {
@@ -1599,7 +1603,7 @@ function submitForm() {
                 isValid = false;
                 input.classList.add('error-shake');
                 setTimeout(() => input.classList.remove('error-shake'), 500);
-                
+
                 if(!firstError) firstError = input;
                 input.addEventListener('input', () => input.classList.remove('error-shake'), {once:true});
             }
@@ -1613,7 +1617,7 @@ function submitForm() {
         const select = document.getElementById(selectId);
         const container = document.getElementById(containerId);
         const input = container.querySelector('input');
-        
+
         if(select.value === 'other') {
             container.classList.add('visible');
             input.setAttribute('required', 'true');
@@ -1627,7 +1631,7 @@ function submitForm() {
         document.querySelectorAll('.chip').forEach(chip => {
             chip.addEventListener('click', function() {
                 this.classList.toggle('selected');
-                
+
                 // Logic for "Other" chip
                 if(this.dataset.val === 'other' && this.parentElement.id === 'workAreaChips') {
                     const cont = document.getElementById('otherWorkContainer');
@@ -1653,7 +1657,7 @@ function submitForm() {
                 if(this.files[0]) {
                     zone.style.borderColor = 'var(--primary-main)';
                     zone.style.background = '#ECFDF5';
-                    
+
                     const pill = document.createElement('div');
                     pill.className = 'file-pill';
                     pill.innerHTML = `<span>${this.files[0].name}</span> <span class="remove-file" onclick="clearFile(this, '${this.id}')">×</span>`;
@@ -1667,11 +1671,11 @@ function submitForm() {
     window.clearFile = function(btn, inputId) {
         const input = document.getElementById(inputId);
         input.value = '';
-        
+
         const zone = input.parentElement;
         zone.style.borderColor = '#D1D5DB';
         zone.style.background = 'rgba(249, 250, 251, 0.5)';
-        
+
         btn.parentElement.remove();
         if(event) event.stopPropagation();
     }

@@ -6,7 +6,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#F0FDF4">
     <title>Community Registration | PRΛN</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -23,7 +23,7 @@
             --primary-glow: #34D399;    /* Emerald 400 */
             --accent-teal:  #0D9488;    /* Teal 600 */
             --accent-sky:   #0EA5E9;    /* Sky 500 */
-            
+
             /* Surfaces */
             --bg-canvas: #F0FDF4;       /* Mint Cream */
             --surface-polymer: rgba(255, 255, 255, 0.75);
@@ -67,7 +67,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             position: relative;
-            padding-top: var(--nav-height); 
+            padding-top: var(--nav-height);
             display: flex;
             flex-direction: column;
         }
@@ -102,7 +102,7 @@
             display: flex;
             align-items: center;
             gap: 8px;
-            z-index: 1002; 
+            z-index: 1002;
             text-decoration: none;
         }
         .nav-logo::after {
@@ -196,7 +196,7 @@
             z-index: 2;
             animation: fadeDown 0.8s ease-out;
         }
-        
+
         .page-title {
             font-family: var(--font-display);
             font-size: 3rem;
@@ -208,7 +208,7 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
-        
+
         .page-subtitle {
             font-family: var(--font-body);
             font-size: 1.125rem;
@@ -259,7 +259,7 @@
             position: relative;
             box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.5);
         }
-        
+
         .progress-title {
             font-family: var(--font-display);
             font-size: 0.85rem;
@@ -304,9 +304,9 @@
             transition: 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
-        .step-label { 
-            font-size: 0.95rem; 
-            font-weight: 600; 
+        .step-label {
+            font-size: 0.95rem;
+            font-weight: 600;
             transition: 0.3s;
             font-family: var(--font-body);
         }
@@ -339,7 +339,7 @@
             animation: floatUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .section-animate.active { display: block; }
-        
+
         @keyframes floatUp {
             from { opacity: 0; transform: translateY(20px) scale(0.98); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -370,9 +370,9 @@
             margin-bottom: 24px;
         }
         .full-width { grid-column: span 2; }
-        
+
         .field-wrapper { position: relative; display: flex; flex-direction: column; gap: 8px; }
-        
+
         label {
             font-size: 0.9rem;
             font-weight: 600;
@@ -432,7 +432,7 @@
             border-color: var(--primary-main);
         }
         .file-dropzone input { position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-        
+
         .zone-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; color: var(--primary-main); }
         .zone-text { font-size: 0.9rem; color: var(--text-body); font-weight: 500; }
         .file-pill {
@@ -473,7 +473,7 @@
             padding-top: 20px;
             border-top: 1px solid #F3F4F6;
         }
-        
+
         .btn {
             padding: 16px 36px;
             border-radius: 12px;
@@ -487,7 +487,7 @@
         }
         .btn-ghost { background: #e6fced; color: var(--text-heading); }
         .btn-ghost:hover { background: #F3F4F6; color: var(--text-heading); }
-        
+
         .btn-ghost1 { background: #e6fced; margin-top: auto; margin-left:auto; margin-right: auto; color: var(--text-heading); }
 
         .btn-primary {
@@ -599,12 +599,12 @@
             .glass-footer { padding: 60px 30px 30px; }
 
             .main-interface { grid-template-columns: 1fr; min-height: auto; }
-            
+
             /* Responsive Sidebar with Glass Scroll */
-            .sidebar { 
-                flex-direction: row; 
-                overflow-x: auto; 
-                padding: 24px; 
+            .sidebar {
+                flex-direction: row;
+                overflow-x: auto;
+                padding: 24px;
                 gap: 0;
                 /* Horizontal gradients for mobile */
                 background: linear-gradient(to right, rgba(52, 211, 153, 0.1), rgba(13, 148, 136, 0.05), rgba(255,255,255,0.4));
@@ -628,7 +628,7 @@
         /* Validation Shake */
         @keyframes shake { 0%, 100% {transform: translateX(0);} 25% {transform: translateX(-4px);} 75% {transform: translateX(4px);} }
         .error-shake { animation: shake 0.3s ease-in-out; border-color: #EF4444 !important; background: #FEF2F2 !important; }
-        
+
         /* Generative Background (Layer 0) */
         #bioCanvas {
             position: fixed;
@@ -637,7 +637,7 @@
             pointer-events: none;
         }
 
-        
+
         .social{
       display:flex;
       gap:20px;
@@ -857,17 +857,17 @@ input[type="checkbox"]:focus-visible + span {
     </nav>
 
     <div class="app-container">
-        
+
         <header class="page-header">
             <h1 class="page-title">Community Registration</h1>
             <p class="page-subtitle">
-                Join the network of environmental climate action groups. 
+                Join the network of environmental climate action groups.
                 Verify your impact and access resources for restoration.
             </p>
         </header>
 
         <main class="main-interface">
-            
+
             <aside class="sidebar">
                 <div class="progress-title">Registration Flow</div>
                 <div class="steps-list">
@@ -895,7 +895,7 @@ input[type="checkbox"]:focus-visible + span {
             </aside>
 
             <section class="form-viewport">
-                <form id="communityForm" novalidate>
+                <form id="communityForm" action="register_community.php" method="POST" enctype="multipart/form-data" novalidate>
 
                     <div class="section-animate active" id="step1">
                         <div class="form-header">
@@ -906,11 +906,11 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="communityName" class="required">Community Name</label>
-                                <input type="text" id="communityName" placeholder="Official group name" required>
+                                <input type="text" id="communityName" name="communityName" placeholder="Official group name" required>
                             </div>
                             <div class="field-wrapper">
                                 <label for="communityType" class="required">Community Type</label>
-                                <select id="communityType" required onchange="toggleOther('communityType', 'otherCommunityContainer')">
+                                <select id="communityType" name="communityType" required onchange="toggleOther('communityType', 'otherCommunityContainer')">
                                     <option value="">Select Type...</option>
                                     <option value="coastal">Coastal / Marine Conservation</option>
                                     <option value="forest">Forest / Biodiversity Protection</option>
@@ -922,7 +922,7 @@ input[type="checkbox"]:focus-visible + span {
                                     <option value="other">Other</option>
                                 </select>
                                 <div class="conditional-input" id="otherCommunityContainer">
-                                    <input type="text" id="otherCommunityType" placeholder="Specify community type">
+                                    <input type="text" id="otherCommunityType" name="otherCommunityType" placeholder="Specify community type">
                                 </div>
                             </div>
                         </div>
@@ -930,11 +930,11 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="yearOfEstablishment">Year Est.</label>
-                                <input type="number" id="yearOfEstablishment" placeholder="e.g. 2015">
+                                <input type="number" id="yearOfEstablishment" name="yearOfEstablishment" placeholder="e.g. 2015">
                             </div>
                             <div class="field-wrapper">
                                 <label for="legalStatus">Legal Status</label>
-                                <select id="legalStatus">
+                                <select id="legalStatus" name="legalStatus">
                                     <option value="">Select Status</option>
                                     <option value="registered">Registered Society</option>
                                     <option value="informal">Informal Group</option>
@@ -950,29 +950,33 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="authPersonName" class="required">Name</label>
-                                <input type="text" id="authPersonName" required placeholder="Full Name">
+                                <input type="text" id="authPersonName" name="authPersonName" required placeholder="Full Name">
                             </div>
                             <div class="field-wrapper">
                                 <label for="designation" class="required">Designation</label>
-                                <input type="text" id="designation" required placeholder="e.g. Secretary">
+                                <input type="text" id="designation" name="designation" required placeholder="e.g. Secretary">
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="contactNumber" class="required">Contact Number</label>
-                                <input type="tel" id="contactNumber" required placeholder="Mobile Number">
+                                <input type="tel" id="contactNumber" name="contactNumber" required placeholder="Mobile Number">
                             </div>
                             <div class="field-wrapper">
                                 <label for="email" class="required">Email</label>
-                                <input type="email" id="email" required placeholder="Group Email">
+                                <input type="email" id="email" name="email" required placeholder="Group Email">
+                            </div>
+                            <div class="field-wrapper">
+                                <label for="accountPassword" class="required">Account Password</label>
+                                <input type="password" id="accountPassword" name="password" minlength="8" required placeholder="Minimum 8 characters">
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="authGender">Gender</label>
-                                <select id="authGender">
+                                <select id="authGender" name="authGender">
                                     <option value="">Select...</option>
                                     <option value="male">Male</option>
                                     <option value="female">Female</option>
@@ -981,7 +985,7 @@ input[type="checkbox"]:focus-visible + span {
                             </div>
                             <div class="field-wrapper">
                                 <label for="authAgeGroup">Age Group</label>
-                                <select id="authAgeGroup">
+                                <select id="authAgeGroup" name="authAgeGroup">
                                     <option value="">Select...</option>
                                     <option value="18-25">18-25</option>
                                     <option value="26-40">26-40</option>
@@ -994,25 +998,25 @@ input[type="checkbox"]:focus-visible + span {
                          <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="authRole">Role</label>
-                                <input type="text" id="authRole" placeholder="e.g. Founder">
+                                <input type="text" id="authRole" name="authRole" placeholder="e.g. Founder">
                             </div>
                             <div class="field-wrapper">
                                 <label for="authExperience">Yrs Experience</label>
-                                <input type="number" id="authExperience" min="0" placeholder="e.g. 5">
+                                <input type="number" id="authExperience" name="authExperience" min="0" placeholder="e.g. 5">
                             </div>
                         </div>
 
                         <div class="field-wrapper full-width">
                             <label class="required">Auth Person ID Proof</label>
                             <div class="file-dropzone">
-                                <input type="file" id="authIdProof" required>
+                                <input type="file" id="authIdProof" name="authIdProof" required>
                                 <span class="zone-icon">🪪</span>
                                 <span class="zone-text">Upload Aadhaar / PAN / Voter ID</span>
                             </div>
                         </div>
                          <div class="field-wrapper full-width" style="margin-top: 24px;">
                             <label for="authBio">Short Bio (Optional)</label>
-                            <textarea id="authBio" rows="2" placeholder="Tell us about your role..."></textarea>
+                            <textarea id="authBio" name="authBio" rows="2" placeholder="Tell us about your role..."></textarea>
                         </div>
                     </div>
 
@@ -1024,24 +1028,24 @@ input[type="checkbox"]:focus-visible + span {
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="address" class="required">Address</label>
-                            <textarea id="address" rows="3" required placeholder="Full registered address"></textarea>
+                            <textarea id="address" name="address" rows="3" required placeholder="Full registered address"></textarea>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="cityVillage" class="required">City / Village</label>
-                                <input type="text" id="cityVillage" required>
+                                <input type="text" id="cityVillage" name="cityVillage" required>
                             </div>
                             <div class="field-wrapper">
                                 <label for="district" class="required">District</label>
-                                <input type="text" id="district" required>
+                                <input type="text" id="district" name="district" required>
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="state" class="required">State / UT</label>
-                                <select id="state" required>
+                                <select id="state" name="state" required>
                                    <option value="">Select State / UT</option>
                                      <!-- 🟢 States -->
                             <option value="andhra_pradesh">Andhra Pradesh</option>
@@ -1087,18 +1091,18 @@ input[type="checkbox"]:focus-visible + span {
                             </div>
                             <div class="field-wrapper">
                                 <label for="pincode" class="required">Pincode</label>
-                                <input type="text" id="pincode" pattern="\d{6}" required placeholder="000000">
+                                <input type="text" id="pincode" name="pincode" pattern="\d{6}" required placeholder="000000">
                             </div>
                         </div>
 
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="naturalFeature">Nearest Natural Feature</label>
-                                <input type="text" id="naturalFeature" placeholder="Coast, River, Forest...">
+                                <input type="text" id="naturalFeature" name="naturalFeature" placeholder="Coast, River, Forest...">
                             </div>
                             <div class="field-wrapper">
                                 <label for="mapLocation">Google Map Link</label>
-                                <input type="url" id="mapLocation" placeholder="https://maps.google.com/...">
+                                <input type="url" id="mapLocation" name="mapLocation" placeholder="https://maps.google.com/...">
                             </div>
                         </div>
                     </div>
@@ -1121,7 +1125,7 @@ input[type="checkbox"]:focus-visible + span {
                                 <div class="chip" data-val="composting">Composting</div>
                                 <div class="chip" data-val="carbon">Carbon Offsets</div>
                             </div>
-                            <input type="hidden" id="mainWorkInput"> 
+                            <input type="hidden" id="mainWorkInput" name="mainWorkInput">
                         </div>
 
                         <div id="dynamicCommunityFields" style="margin-bottom: 24px;"></div>
@@ -1129,17 +1133,17 @@ input[type="checkbox"]:focus-visible + span {
                         <div class="input-grid">
                             <div class="field-wrapper">
                                 <label for="projectCount">Total Projects</label>
-                                <input type="number" id="projectCount" min="0" placeholder="Count">
+                                <input type="number" id="projectCount" name="projectCount" min="0" placeholder="Count">
                             </div>
                              <div class="field-wrapper">
                                 <label for="areaCovered">Area Covered</label>
-                                <input type="text" id="areaCovered" placeholder="e.g. 5 acres">
+                                <input type="text" id="areaCovered" name="areaCovered" placeholder="e.g. 5 acres">
                             </div>
                         </div>
 
                          <div class="field-wrapper full-width">
                             <label for="co2Estimate">CO₂ Reduction Estimate (Optional)</label>
-                            <input type="text" id="co2Estimate" placeholder="e.g. 10 tonnes/year">
+                            <input type="text" id="co2Estimate" name="co2Estimate" placeholder="e.g. 10 tonnes/year">
                         </div>
                     </div>
 
@@ -1153,7 +1157,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label>Registration Cert (Optional)</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="regCertificate">
+                                    <input type="file" id="regCertificate" name="regCertificate">
                                     <span class="zone-icon">📄</span>
                                     <span class="zone-text">Upload Certificate</span>
                                 </div>
@@ -1161,7 +1165,7 @@ input[type="checkbox"]:focus-visible + span {
                             <div class="field-wrapper">
                                 <label>Logo / Group Photo</label>
                                 <div class="file-dropzone">
-                                    <input type="file" id="groupPhoto" accept="image/*">
+                                    <input type="file" id="groupPhoto" name="groupPhoto" accept="image/*">
                                     <span class="zone-icon">🖼️</span>
                                     <span class="zone-text">Upload Image</span>
                                 </div>
@@ -1171,7 +1175,7 @@ input[type="checkbox"]:focus-visible + span {
                          <div class="field-wrapper full-width">
                             <label>Activity Photos (Optional)</label>
                             <div class="file-dropzone">
-                                <input type="file" id="activityPhotos" accept="image/*" multiple>
+                                <input type="file" id="activityPhotos" name="activityPhotos" accept="image/*" multiple>
                                 <span class="zone-icon">📸</span>
                                 <span class="zone-text">Upload Event Photos</span>
                             </div>
@@ -1192,25 +1196,25 @@ input[type="checkbox"]:focus-visible + span {
 
                         <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="visionMission">Vision / Mission</label>
-                            <textarea id="visionMission" rows="3" placeholder="Describe your environmental goals..."></textarea>
+                            <textarea id="visionMission" name="visionMission" rows="3" placeholder="Describe your environmental goals..."></textarea>
                         </div>
 
                          <div class="field-wrapper full-width" style="margin-bottom:24px;">
                             <label for="achievements">Major Achievements</label>
-                            <textarea id="achievements" rows="3" placeholder="Key initiatives..."></textarea>
+                            <textarea id="achievements" name="achievements" rows="3" placeholder="Key initiatives..."></textarea>
                         </div>
 
-                       
+
 
                         <div style="background: #F9FAFB; padding: 24px; border-radius: 16px; border: 1px solid #E5E7EB; display: flex; flex-direction: column; gap: 16px;">
                             <label style="display:flex; gap:16px; align-items:flex-start; cursor:pointer;">
-                                <input type="checkbox" id="declaration" required style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
+                                <input type="checkbox" id="declaration" name="declaration" required style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
                                 <div style="font-size:0.95rem; line-height:1.5; color:var(--text-body);">
                                     I confirm that the details provided are true and that our community actively participates in environmental projects.
                                 </div>
                             </label>
                              <label style="display:flex; gap:16px; align-items:flex-start; cursor:pointer;">
-                                <input type="checkbox" id="termsConsent" required style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
+                                <input type="checkbox" id="termsConsent" name="termsConsent" required style="width:24px; height:24px; accent-color:var(--primary-main); flex-shrink:0;">
                                 <div style="font-size:0.95rem; line-height:1.5; color:var(--text-body);">
                                     I agree to the <strong style="color:var(--primary-main);">Terms of Service</strong> and <strong style="color:var(--primary-main);">Privacy Policy</strong>.
                                 </div>
@@ -1224,7 +1228,7 @@ input[type="checkbox"]:focus-visible + span {
                         <p style="color:var(--text-body); max-width:400px; margin:0 auto 40px;">
                             Your Community Registration has been submitted successfully. PRΛN will verify your details within 3–5 working days.
                         </p>
-                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='index.html'">Continue</button>
+                        <button type="button" class="btn btn-ghost1" onclick="window.location.href='Login.html'">Continue</button>
                     </div>
                 </form>
 
@@ -1242,11 +1246,11 @@ input[type="checkbox"]:focus-visible + span {
             <a href="MainPage.html" class="nav-logo"><span>PRΛN</span></a>
             <br>
           <p>
-            The world's first transparent, blockchain-verified ecological ledger. 
+            The world's first transparent, blockchain-verified ecological ledger.
             Connecting capital to ground-truth data for a greener planet.
           </p>
         </div>
-        
+
         <div class="footer-col">
           <h4 class="footer-heading">Platform</h4>
           <ul class="footer-links">
@@ -1273,7 +1277,7 @@ input[type="checkbox"]:focus-visible + span {
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
             <li><a href="#">Cookie Policy</a></li>
-            <li><a href="#">Compliance</a></li>
+            <li><a href="../Compliance.html">Compliance</a></li>
           </ul>
         </div>
       </div>
@@ -1348,7 +1352,7 @@ input[type="checkbox"]:focus-visible + span {
                 this.y = Math.random() * canvas.height;
                 this.vx = (Math.random() - 0.5) * 0.5;
                 this.vy = (Math.random() - 0.5) * 0.5;
-                this.size = Math.random() * 150 + 50; 
+                this.size = Math.random() * 150 + 50;
                 this.color = Math.random() > 0.5 ? 'rgba(16, 185, 129, 0.03)' : 'rgba(13, 148, 136, 0.03)';
             }
             update() {
@@ -1377,6 +1381,13 @@ input[type="checkbox"]:focus-visible + span {
 
         document.addEventListener('DOMContentLoaded', () => {
             initFileUploads();
+
+            document.querySelectorAll('#workAreaChips .chip').forEach(chip => {
+                chip.addEventListener('click', function () {
+                    this.classList.toggle('selected');
+                });
+            });
+
             restoreDraft();
             updateUI();
         });
@@ -1384,7 +1395,7 @@ input[type="checkbox"]:focus-visible + span {
         function updateUI() {
             // Toggle Content
             document.querySelectorAll('.section-animate').forEach(el => el.classList.remove('active'));
-            
+
             if(currentStep > totalSteps) {
                 document.getElementById('stepSuccess').classList.add('active');
                 document.getElementById('actionControls').style.display = 'none';
@@ -1412,15 +1423,15 @@ input[type="checkbox"]:focus-visible + span {
         }
 
         function nextStep() {
-            // if(validateStep(currentStep)) {
-                saveDraft(); 
+            if(validateStep(currentStep)) {
+                saveDraft();
                 if(currentStep === totalSteps) {
                     submitForm();
                 } else {
                     currentStep++;
                     updateUI();
                 }
-            // }
+            }
         }
 
         function prevStep() {
@@ -1432,20 +1443,14 @@ input[type="checkbox"]:focus-visible + span {
 
         function submitForm() {
             const btn = document.getElementById('nextBtn');
-            btn.innerHTML = 'Submitting...';
-            btn.style.opacity = '0.7';
+            btn.innerHTML = 'Submitting...'; btn.style.opacity = '0.7';
 
-            setTimeout(() => {
-                currentStep++;
-                localStorage.removeItem('municipalDraft');
-                updateUI();
-                setTimeout(() => {
-                    const successSection = document.getElementById("stepSuccess");
-                    if (successSection) {
-                        successSection.scrollIntoView({ behavior: "smooth", block: "center" });
-                    }
-                }, 200);
-            }, 1500);
+            // Gather category chips
+            const selectedChips = Array.from(document.querySelectorAll('#workAreaChips .chip.selected')).map(el => el.getAttribute('data-val'));
+            document.getElementById('mainWorkInput').value = selectedChips.join(',');
+
+            // Submit the real form
+            document.getElementById('communityForm').submit();
         }
 
         /* --- 4. VALIDATION & INTERACTION --- */
@@ -1466,7 +1471,7 @@ input[type="checkbox"]:focus-visible + span {
                     } else {
                          input.parentElement.style.color = 'var(--text-body)';
                     }
-                } 
+                }
                 // Standard check
                 else if(!input.value.trim()) {
                     isValid = false;
@@ -1489,7 +1494,7 @@ input[type="checkbox"]:focus-visible + span {
             const select = document.getElementById(selectId);
             const container = document.getElementById(containerId);
             const input = container.querySelector('input');
-            
+
             // Check for 'other' or 'Other'
             if(select.value.toLowerCase() === 'other') {
                 container.classList.add('visible');
@@ -1510,7 +1515,7 @@ input[type="checkbox"]:focus-visible + span {
                     if(this.files[0]) {
                         zone.style.borderColor = 'var(--primary-main)';
                         zone.style.background = '#ECFDF5';
-                        
+
                         const pill = document.createElement('div');
                         pill.className = 'file-pill';
                         pill.innerHTML = `<span>${this.files[0].name}</span> <span class="remove-file" onclick="clearFile(this, '${this.id}')">×</span>`;
@@ -1523,11 +1528,11 @@ input[type="checkbox"]:focus-visible + span {
         window.clearFile = function(btn, inputId) {
             const input = document.getElementById(inputId);
             input.value = '';
-            
+
             const zone = input.parentElement;
             zone.style.borderColor = '#D1D5DB';
             zone.style.background = 'rgba(249, 250, 251, 0.5)';
-            
+
             btn.parentElement.remove();
             event.stopPropagation();
         }
@@ -1611,6 +1616,20 @@ document.addEventListener("keydown", function(e) {
         e.preventDefault();
     });
 })();
+
+        // Handle success redirect
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === '1') {
+            document.querySelectorAll('.section-animate').forEach(el => el.classList.remove('active'));
+            const successSection = document.getElementById("stepSuccess");
+            if (successSection) {
+                successSection.classList.add('active');
+                successSection.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            const actionControls = document.getElementById('actionControls');
+            if (actionControls) actionControls.style.display = 'none';
+        }
+
 </script>
 </body>
 </html>

@@ -4,14 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="refresh" content="0; url=dashngo.php">
     <title>PRΛN | Climate Intelligence Dashboard</title>
-    
+    <script>window.location.replace('dashngo.php' + window.location.search);</script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         /* ====================================================================
            1. CORE DESIGN TOKENS
@@ -22,24 +24,24 @@
             --col-accent: #16A34A;       /* Vibrant Green */
             --col-accent-hover: #15803D;
             --col-body: #475569;
-            
+
             --text-main: #022C22;
             --text-body: #374151;
             --text-muted: #64748B;
-            
+
             /* Glass Engine */
             --glass-surface: rgba(255, 255, 255, 0.7);
-            
+
             /* Spacing */
             --nav-height: 80px;
             --radius-xl: 24px;
             --radius-lg: 16px;
             --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            
+
             --font-display: "Space Grotesk", sans-serif;
             --font-body: "Manrope", sans-serif;
             --font-nav: "Inter", sans-serif;
-            
+
             /* Shadows */
             --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
             --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
@@ -48,11 +50,11 @@
 
         /* --- RESET --- */
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; -webkit-font-smoothing: antialiased; }
-        
+
         body {
             font-family: var(--font-body);
             background: #F8FAFC;
-            background-image: 
+            background-image:
                 radial-gradient(at 0% 0%, rgba(22, 163, 74, 0.08) 0px, transparent 50%),
                 radial-gradient(at 100% 0%, rgba(56, 189, 248, 0.06) 0px, transparent 50%),
                 radial-gradient(at 100% 100%, rgba(245, 158, 11, 0.03) 0px, transparent 50%);
@@ -96,7 +98,7 @@
         /* NAV PROFILE */
         .nav-profile {
             display: flex; align-items: center; gap: 10px; cursor: pointer;
-            padding: 6px 14px 6px 6px; background: rgba(255,255,255,0.5); 
+            padding: 6px 14px 6px 6px; background: rgba(255,255,255,0.5);
             border: 1px solid rgba(22, 163, 74, 0.15); border-radius: 50px;
             transition: 0.3s var(--ease-out);
         }
@@ -117,14 +119,14 @@
         .container { max-width: 1280px; margin: 0 auto; padding: 48px 24px; flex: 1; width: 100%; }
 
         /* Header */
-        .dash-header { 
-            margin-bottom: 40px; padding-bottom: 24px; 
+        .dash-header {
+            margin-bottom: 40px; padding-bottom: 24px;
             border-bottom: 1px solid rgba(20, 83, 45, 0.05);
             animation: fadeIn 0.8s var(--ease-out);
             display: flex; justify-content: space-between; align-items: flex-end;
         }
         .welcome h1 {
-            font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; 
+            font-family: var(--font-display); font-size: 2.25rem; font-weight: 700;
             color: var(--col-primary); margin-bottom: 6px; letter-spacing: -0.03em; line-height: 1.1;
         }
         .welcome p { font-size: 1.05rem; color: var(--text-muted); opacity: 0.9; }
@@ -137,29 +139,29 @@
 
         /* STAT CARDS - Data Driven Style */
         .stat-card {
-            grid-column: span 1; background: #FFFFFF; border: 1px solid rgba(22, 163, 74, 0.08); 
-            border-radius: var(--radius-lg); padding: 24px; 
+            grid-column: span 1; background: #FFFFFF; border: 1px solid rgba(22, 163, 74, 0.08);
+            border-radius: var(--radius-lg); padding: 24px;
             display: flex; flex-direction: column; justify-content: space-between;
-            min-height: 160px; box-shadow: var(--shadow-sm); 
-            transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.4s; 
+            min-height: 160px; box-shadow: var(--shadow-sm);
+            transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out), border-color 0.4s;
             position: relative; overflow: hidden;
         }
         .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: var(--col-accent); }
-        
+
         .stat-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: auto; }
         .stat-icon {
             width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
             font-size: 1rem; transition: 0.3s;
         }
-        
+
         /* Typography optimized for data */
-        .stat-val { 
-            font-family: var(--font-display); font-size: 2.25rem; font-weight: 700; 
-            color: var(--col-primary); line-height: 1; margin-bottom: 8px; letter-spacing: -0.03em; 
+        .stat-val {
+            font-family: var(--font-display); font-size: 2.25rem; font-weight: 700;
+            color: var(--col-primary); line-height: 1; margin-bottom: 8px; letter-spacing: -0.03em;
         }
-        .stat-label { 
-            font-size: 0.8rem; font-weight: 600; color: var(--text-muted); 
-            text-transform: uppercase; letter-spacing: 0.08em; 
+        .stat-label {
+            font-size: 0.8rem; font-weight: 600; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 0.08em;
         }
         .stat-context { font-size: 0.85rem; color: var(--col-accent); font-weight: 500; margin-top: 4px; }
 
@@ -182,7 +184,7 @@
         .action-card:hover::before { background: linear-gradient(to top, rgba(2, 44, 34, 1) 0%, rgba(2, 44, 34, 0.5) 60%); }
         .action-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
         .ac-content { position: relative; z-index: 2; color: white; transform: translateY(0); transition: 0.5s var(--ease-out); }
-        
+
         .micro-label {
             display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
             color: #F0FDF4; background: rgba(255,255,255,0.1); backdrop-filter: blur(4px);
@@ -206,30 +208,30 @@
             background: #FFFFFF; border: 1px solid rgba(22, 163, 74, 0.08);
             border-radius: var(--radius-xl); padding: 0; box-shadow: var(--shadow-sm); overflow: hidden;
         }
-        
+
         /* Updated Grid for Project Row - Strict Alignment */
         .project-row {
-            display: grid; 
+            display: grid;
             /* Columns: Icon | Name | ID | Type | Date | Status | Action */
             grid-template-columns: 50px 2fr 1.2fr 1.2fr 1.2fr 1.5fr 50px;
-            align-items: center; gap: 20px; 
+            align-items: center; gap: 20px;
             border-bottom: 1px solid #F1F5F9; padding: 20px 32px;
             transition: background-color 0.2s; cursor: pointer;
         }
         .project-row:last-child { border-bottom: none; }
         .project-row:hover { background-color: #F8FAFC; }
-        
-        .row-visual { 
-            width: 40px; height: 40px; border-radius: 10px; 
-            display: flex; align-items: center; justify-content: center; font-size: 1.1rem; 
+
+        .row-visual {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
         }
         .vis-tree { background: #DCFCE7; color: #166534; }
         .vis-solar { background: #FEF3C7; color: #B45309; }
-        
+
         .row-text-primary { font-weight: 700; font-size: 0.95rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .row-text-secondary { font-family: 'Space Grotesk'; font-size: 0.85rem; color: var(--text-muted); letter-spacing: 0.03em; }
         .row-text-meta { font-size: 0.9rem; color: var(--text-body); font-weight: 500; }
-        
+
         .status-badge {
             display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 6px;
             font-size: 0.75rem; font-weight: 700; width: fit-content; text-transform: uppercase; letter-spacing: 0.05em;
@@ -237,7 +239,7 @@
         .sb-verified { background: #DCFCE7; color: #14532D; border: 1px solid #86EFAC; }
         .sb-pending { background: #E0F2FE; color: #0369A1; border: 1px solid #7DD3FC; }
         .sb-draft { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
-        
+
         .btn-arrow {
             width: 32px; height: 32px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff;
             color: var(--text-muted); display: flex; align-items: center; justify-content: center; transition: 0.2s;
@@ -257,13 +259,13 @@
            ORGANIZATION COMPLIANCE PROFILE STYLES
            -------------------------------------------------------- */
         .profile-view { display: none; animation: fadeIn 0.4s; }
-        
+
         .profile-layout {
             display: grid; grid-template-columns: 1fr; gap: 32px;
         }
 
         .compliance-card {
-            background: #fff; border: 1px solid rgba(22, 163, 74, 0.1); 
+            background: #fff; border: 1px solid rgba(22, 163, 74, 0.1);
             border-radius: var(--radius-xl); padding: 40px;
             box-shadow: var(--shadow-sm);
         }
@@ -286,7 +288,7 @@
 
         .data-group { margin-bottom: 8px; }
         .data-label {
-            display: block; font-size: 0.75rem; font-weight: 700; 
+            display: block; font-size: 0.75rem; font-weight: 700;
             color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em;
             margin-bottom: 8px;
         }
@@ -301,7 +303,7 @@
             border-radius: 12px; margin-bottom: 12px;
         }
         .doc-info { display: flex; align-items: center; gap: 12px; font-weight: 600; color: var(--text-body); }
-        
+
         /* New: Doc Action Button */
         .btn-view-doc {
             background: white; border: 1px solid #CBD5E1; color: var(--text-body);
@@ -315,7 +317,7 @@
             margin-top: 40px; padding-top: 32px; border-top: 1px dashed #E2E8F0;
             display: flex; gap: 20px; justify-content: flex-end;
         }
-        
+
         .btn-outline-danger {
             background: transparent; border: 1px solid #FCA5A5; color: #EF4444;
             padding: 12px 24px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s;
@@ -371,13 +373,13 @@
 
     <nav class="glass-nav">
         <a href="../index.html" class="nav-logo"><span>PRΛN</span></a>
-        
+
         <div class="nav-right">
             <ul class="nav-items">
                 <li><a href="#" class="nav-link active" onclick="App.switch('dashboard')">Dashboard</a></li>
                 <li><a href="#" class="nav-link" onclick="App.switch('projects')">My Projects</a></li>
             </ul>
-            
+
             <div class="nav-profile" onclick="App.switch('profile')" title="View Organization Profile">
                 <div class="avatar" id="navAvatar">O</div>
                 <span class="profile-name" id="navProfileName">Org Name</span>
@@ -390,7 +392,7 @@
     </nav>
 
     <main class="container">
-        
+
         <div id="view-dashboard">
             <header class="dash-header">
                 <div class="welcome">
@@ -400,10 +402,10 @@
             </header>
 
             <section class="bento-grid">
-                
-                <div class="action-card card-tree" onclick="window.location.href='TP.html'">
+
+                <div class="action-card card-tree" onclick="window.location.href='Login.html'">
                     <div class="ac-content">
-                        
+
                         <h3>Tree Plantation Project</h3>
                         <p>Initiate reforestation registration for satellite verification and carbon indexing.</p>
                     </div>
@@ -412,7 +414,7 @@
 
                 <div class="action-card card-solar" onclick="window.location.href='SP.html'">
                     <div class="ac-content">
-                        
+
                         <h3>Solar Energy Project</h3>
                         <p>Register renewable energy assets for automated output tracking and credit minting.</p>
                     </div>
@@ -462,7 +464,7 @@
                 <div class="section-header">
                     <div class="section-title">Recent Projects</div>
                 </div>
-                
+
                 <div id="projects-wrapper" class="projects-wrapper">
                     </div>
             </section>
@@ -476,7 +478,7 @@
                     </button>
                     <h1>Organization Overview</h1>
                 </div>
-               
+
             </header>
 
             <div class="profile-layout">
@@ -534,7 +536,7 @@
                     </div>
 
                     <h3 style="font-size:1.1rem; color:var(--col-primary); font-weight:700; margin:32px 0 20px;">Compliance Documents</h3>
-                    
+
                     <div class="doc-item">
                         <div class="doc-info"><i class="fa-solid fa-file-contract" style="color:#64748B;"></i> Registration Certificate</div>
                         <div>
@@ -542,7 +544,7 @@
                             <button class="btn-view-doc" onclick="App.viewDoc('Registration Cert')"><i class="fa-regular fa-eye"></i> View</button>
                         </div>
                     </div>
-                    
+
                     <div class="doc-item">
                         <div class="doc-info"><i class="fa-solid fa-id-card" style="color:#64748B;"></i> Organization PAN</div>
                         <div>
@@ -550,7 +552,7 @@
                             <button class="btn-view-doc" onclick="App.viewDoc('Organization PAN')"><i class="fa-regular fa-eye"></i> View</button>
                         </div>
                     </div>
-                    
+
                     <div class="doc-item">
                         <div class="doc-info"><i class="fa-solid fa-landmark" style="color:#64748B;"></i> Bank Authorization</div>
                         <div>
@@ -579,7 +581,7 @@
             <br><br>
           <p>The world's first transparent, blockchain-verified ecological ledger.</p>
         </div>
-        
+
         <div class="footer-col">
           <h4 class="footer-heading">Platform</h4>
           <ul class="footer-links">
@@ -606,7 +608,7 @@
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
             <li><a href="#">Cookie Policy</a></li>
-            <li><a href="#">Compliance</a></li>
+            <li><a href="../../Compliance.html">Compliance</a></li>
           </ul>
         </div>
       </div>
@@ -663,7 +665,7 @@
                 // 3. Populate Navbar & Dashboard
                 this.safeText('navProfileName', this.user.name);
                 this.safeText('welcomeUser', `Welcome, ${this.user.name}`);
-                
+
                 // Dynamic Avatar (First Letter)
                 const initial = (this.user.name && this.user.name.length > 0) ? this.user.name.charAt(0).toUpperCase() : 'O';
                 document.getElementById('navAvatar').innerText = initial;
@@ -674,7 +676,7 @@
                 // 5. Render Projects & Stats
                 this.renderProjects();
                 this.calculateStats();
-                
+
                 // Mobile Nav Setup
                 this.setupMobileNav();
             },
@@ -685,12 +687,12 @@
                 try {
                     const d = new Date(dateString);
                     if (isNaN(d.getTime())) return dateString; // Fallback if invalid
-                    
+
                     const day = String(d.getDate()).padStart(2, '0');
                     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
                     const month = months[d.getMonth()];
                     const year = d.getFullYear();
-                    
+
                     return `${day} ${month} ${year}`;
                 } catch (e) {
                     return dateString;
@@ -710,7 +712,7 @@
                 // State Code
                 const rawState = (user.state || 'IN').toLowerCase();
                 const stateCode = STATE_MAP[rawState] || 'IN';
-                
+
                 // Secure Hash (4 chars, simple random for demo)
                 const hash = Math.random().toString(36).substring(2, 6).toUpperCase();
 
@@ -728,11 +730,11 @@
                 this.safeText('profOrgName', this.user.name);
                 this.safeText('profEmail', this.user.email);
                 this.safeText('profGenID', this.user.ledgerID);
-                
+
                 // Metadata - Source of Truth
                 const strType = this.user.type || 'Non-Profit';
                 this.safeText('profType', strType.charAt(0).toUpperCase() + strType.slice(1));
-                
+
                 let cleanState = (this.user.state || 'India').replace(/_/g, ' ');
                 cleanState = cleanState.replace(/\b\w/g, l => l.toUpperCase());
                 this.safeText('profRegion', cleanState);
@@ -743,7 +745,7 @@
                 // Signatory - Full Details
                 this.safeText('profAuthName', this.user.person || 'Not Listed');
                 this.safeText('profAuthRole', this.user.designation || 'Authorized Signatory');
-                this.safeText('profAuthEmail', this.user.authEmail || this.user.email); 
+                this.safeText('profAuthEmail', this.user.authEmail || this.user.email);
                 this.safeText('profAuthPhone', this.user.authPhone || this.user.phone);
             },
 
@@ -754,25 +756,25 @@
             // --- NEW: REAL-TIME STAT CALCULATION ---
             calculateStats() {
                 const storedProjects = JSON.parse(localStorage.getItem('blueCredProjects') || '[]');
-                
+
                 // 1. Total Projects (Non-Archived)
                 const total = storedProjects.length;
-                
+
                 // 2. Under Verification (Submitted or Under Review)
-                const verifying = storedProjects.filter(p => 
+                const verifying = storedProjects.filter(p =>
                     p.status === 'Submitted' || p.status === 'Under Verification'
                 ).length;
-                
+
                 // 3. Verified Assets
                 const verified = storedProjects.filter(p => p.status === 'Verified').length;
-                
+
                 // 4. Credits Generated (Calculated Simulation)
                 // If 'credits' field exists, sum it. Else, estimate based on Verified projects.
                 let credits = 0;
                 storedProjects.forEach(p => {
                     if (p.status === 'Verified') {
                         // If project has explicit credits, use it, else generic multiplier
-                        credits += (p.credits ? parseInt(p.credits) : 500); 
+                        credits += (p.credits ? parseInt(p.credits) : 500);
                     }
                 });
 
@@ -787,20 +789,20 @@
                 // 1. Save ID to State
                 localStorage.setItem('activeProjectId', id);
                 // 2. Redirect
-                window.location.href = 'RP.html';
+                window.location.href = 'RP.php';
             },
 
             renderProjects() {
                 const container = document.getElementById('projects-wrapper');
                 const storedProjects = JSON.parse(localStorage.getItem('blueCredProjects') || '[]');
-                
+
                 if (storedProjects.length === 0) {
                     container.innerHTML = `
                         <div class="empty-state">
                             <i class="fa-solid fa-folder-open" style="font-size:3rem; color:#CBD5E1; margin-bottom:20px;"></i>
                             <h3 style="margin-bottom:8px; color:var(--col-primary); font-family:'Space Grotesk'; font-size:1.5rem;">No projects yet</h3>
                             <p style="color:var(--text-muted);">Get started by uploading your first project above.</p>
-                            <button class="btn-cta" onclick="window.location.href='TP.html'">Upload First Project</button>
+                            <button class="btn-cta" onclick="window.location.href='Login.html'">Upload First Project</button>
                         </div>`;
                     return;
                 }
@@ -809,7 +811,7 @@
                     const isTree = p.type && p.type.includes('Tree');
                     const icon = isTree ? 'fa-tree' : 'fa-solar-panel';
                     const visClass = isTree ? 'vis-tree' : 'vis-solar';
-                    
+
                     let statusClass = 'sb-draft';
                     if (p.status === 'Verified') statusClass = 'sb-verified';
                     else if (p.status === 'Submitted' || p.status === 'Under Verification') statusClass = 'sb-pending';
@@ -854,7 +856,7 @@
                 if(view === 'dashboard' || view === 'projects') {
                     dash.style.display = 'block';
                     profile.style.display = 'none';
-                    
+
                     if(view === 'projects') {
                         document.getElementById('projects-section').scrollIntoView({behavior:'smooth'});
                         if(links[1]) links[1].classList.add('active');

@@ -5,31 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>PRΛN | Upload Tree Protocol (Registry Grade)</title>
-    
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <style>
         /* ====================================================================
            1. DESIGN TOKENS
            ==================================================================== */
         :root {
-            --col-primary: #14532D;      
-            --col-accent: #16A34A;       
+            --col-primary: #14532D;
+            --col-accent: #16A34A;
             --col-accent-hover: #15803D;
-            --col-surface: #F0FDF4;      
-            
+            --col-surface: #F0FDF4;
+
             --text-main: #022C22;
             --text-body: #374151;
             --text-muted: #64748B;
-            
+
             --glass-bg: rgba(255, 255, 255, 0.7);
             --glass-border: rgba(255, 255, 255, 0.6);
             --glass-blur: blur(20px);
             --shadow-float: 0 20px 40px -10px rgba(20, 83, 45, 0.08);
-            
+
             --radius-xl: 24px;
             --radius-lg: 16px;
             --radius-sm: 8px;
@@ -39,7 +39,7 @@
 
         /* --- RESET & BASE --- */
         * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
-        
+
         body {
             font-family: 'Manrope', sans-serif;
             background: #F8FAFC;
@@ -87,7 +87,7 @@
             background: rgba(22, 163, 74, 0.1); border-radius: 50px; color: var(--col-primary); font-weight: 600; font-size: 0.9rem;
         }
         .user-avatar { width: 28px; height: 28px; background: var(--col-accent); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
-        
+
         .app-shell {
             max-width: 1400px; margin: 0 auto; padding: 40px 20px;
             display: grid; grid-template-columns: 320px 1fr; gap: 40px;
@@ -141,12 +141,12 @@
         .widget-metric { margin-bottom: 15px; }
         .metric-val { font-family: 'Space Grotesk'; font-size: 2rem; font-weight: 700; line-height: 1; display: block; }
         .metric-lbl { font-size: 0.8rem; opacity: 0.8; }
-        .live-badge { 
-            display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; 
+        .live-badge {
+            display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px;
             background: rgba(255,255,255,0.1); border-radius: 4px; font-size: 0.7rem; margin-top: 10px;
         }
         .pulse-dot { width: 6px; height: 6px; background: #4ADE80; border-radius: 50%; animation: pulse 2s infinite; }
-        
+
         .form-canvas {
             background: #ffffff; border-radius: var(--radius-xl); box-shadow: var(--shadow-float);
             padding: 50px 60px; min-height: 700px; position: relative; display: flex; flex-direction: column;
@@ -192,7 +192,7 @@
             box-shadow: 0 15px 30px -5px rgba(22, 163, 74, 0.4);
         }
         .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; box-shadow: none; transform: none; }
-        
+
         .fade-in { animation: fadeIn 0.5s ease forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
@@ -200,7 +200,7 @@
         /* UI COMPONENTS */
         .evidence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
         .doc-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 32px; }
-        
+
         .file-dropzone {
             border: 2px dashed #D1D5DB; border-radius: 16px; padding: 24px; text-align: center;
             transition: 0.3s; background: rgba(249, 250, 251, 0.5); cursor: pointer;
@@ -208,7 +208,7 @@
         }
         .file-dropzone:hover { background: #ECFDF5; border-color: var(--col-accent); }
         .file-dropzone input { position: absolute; top:0; left:0; width:100%; height:100%; opacity:0; cursor:pointer; }
-        
+
         .zone-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; color: var(--col-accent); }
         .zone-text { font-size: 0.85rem; color: var(--text-body); font-weight: 600; line-height: 1.3;}
         .zone-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 4px; display: block; }
@@ -231,23 +231,23 @@
         .sc-title { font-weight: 700; color: var(--col-primary); font-size: 0.95rem; display: flex; align-items: center; gap: 8px; }
         .sc-subtitle { font-size: 0.8rem; color: var(--text-muted); }
         .sc-body { padding: 20px; background: #FCFCFD; }
-        
+
         .enhanced-table { width: 100%; border-collapse: separate; border-spacing: 0 12px; overflow-x: auto; display: block; }
-        .enhanced-table th { 
-            text-align: left; font-size: 0.75rem; text-transform: uppercase; 
-            letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700; 
+        .enhanced-table th {
+            text-align: left; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--text-muted); font-weight: 700;
             padding: 0 16px; margin-bottom: 8px; min-width: 120px;
         }
         .enhanced-table tbody { display: table; width: 100%; }
         .enhanced-table thead { display: table; width: 100%; }
-        
-        .table-row-card { 
-            background: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.04); 
-            border: 1px solid #F1F5F9; border-radius: 12px; 
+
+        .table-row-card {
+            background: #FFFFFF; box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #F1F5F9; border-radius: 12px;
             transition: all 0.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); position: relative; display: table-row;
         }
         .table-row-card td { padding: 12px 16px; vertical-align: middle; }
-        .table-row-card:hover { 
+        .table-row-card:hover {
             transform: translateY(-2px); box-shadow: 0 10px 20px -5px rgba(20, 83, 45, 0.08); border-color: var(--col-accent);
         }
         select {
@@ -261,7 +261,7 @@
         }
         .table-row-card:hover .btn-row-delete { opacity: 1; pointer-events: auto; }
         .btn-row-delete:hover { background: #FEF2F2; transform: scale(1.1); }
-        
+
         .btn-add-dashed {
             width: 100%; padding: 16px; margin-top: 8px;
             border: 2px dashed #CBD5E1; border-radius: 12px; background: white;
@@ -275,7 +275,7 @@
             animation: fadeIn 0.3s; font-weight: 600; color: var(--col-primary);
         }
         .btn-reset-species {
-            background: #F1F5F9; color: var(--text-muted); border: none; 
+            background: #F1F5F9; color: var(--text-muted); border: none;
             width: 32px; height: 32px; border-radius: 6px; cursor: pointer;
             display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: 0.2s;
         }
@@ -290,7 +290,7 @@
             background: white; border: 1px solid #E2E8F0; padding: 6px 12px; border-radius: 8px;
             font-size: 0.85rem; font-weight: 600; color: var(--text-body);
         }
-        
+
         .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; margin-bottom: 12px; gap: 16px;}
         .toggle-label { font-size: 0.95rem; font-weight: 600; color: var(--text-main); }
         .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0;}
@@ -301,7 +301,7 @@
         input:checked + .slider:before { transform: translateX(20px); }
 
         .validation-alert { background: #FEF2F2; border: 1px solid #FECACA; color: #DC2626; padding: 16px; border-radius: 12px; margin-bottom: 24px; font-size: 0.9rem; font-weight: 600; display: none; }
-        
+
         .review-section { margin-bottom: 32px; }
         .review-section h3 { font-family: 'Space Grotesk'; font-size: 1.2rem; color: var(--col-primary); margin-bottom: 16px; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
         .review-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; font-size: 0.95rem; }
@@ -311,7 +311,7 @@
         .checklist-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 8px; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
         .check-pass { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
         .check-fail { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
-        
+
         /* Fixed Final Checkbox Styling */
         .consent-label { display: flex; gap: 16px; align-items: flex-start; cursor: pointer; padding: 16px; background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px; transition: 0.2s; }
         .consent-label:hover { border-color: var(--col-accent); background: #F0FDF4; }
@@ -358,11 +358,11 @@
         .gallery-nav-btn:hover { background: #FFFFFF; transform: scale(1.1); color: var(--col-accent); }
         .gallery-nav-btn.left { left: 16px; }
         .gallery-nav-btn.right { right: 16px; }
-        
+
         .gallery-preview-wrapper {
-            width: 100%; height: 350px; 
-            border-radius: 12px; 
-            background: #F8FAFC; 
+            width: 100%; height: 350px;
+            border-radius: 12px;
+            background: #F8FAFC;
             display: flex; align-items: center; justify-content: center;
             overflow: hidden;
             border: 1px solid #E2E8F0;
@@ -464,7 +464,7 @@
         @media(max-width: 576px) {
             .glass-nav { padding: 0 16px; }
             .nav-right { gap: 16px; }
-            .nav-link { display: none; } 
+            .nav-link { display: none; }
             .form-canvas { padding: 30px 16px; border-radius: 16px; }
             .gallery-controls-wrapper { flex-direction: column-reverse; align-items: stretch; text-align: center; }
             .gallery-controls-wrapper > div { display: flex; justify-content: space-between; align-items: center; }
@@ -484,7 +484,7 @@
     <nav class="glass-nav">
         <a href="../../index.html" class="nav-logo"><span>PRΛN</span></a>
         <div class="nav-right">
-            <a href="dashngo.html" class="nav-link">Dashboard</a>
+            <a href="dashngo.php" class="nav-link">Dashboard</a>
             <a href="#" class="nav-link" onclick="App.switch('projects')">Projects</a>
             <div class="user-pill">
                 <div class="user-avatar">GE</div>
@@ -494,7 +494,7 @@
     </nav>
 
     <main class="app-shell">
-        
+
         <aside class="sidebar-sticky">
             <div class="progress-card">
                 <div style="font-family:'Space Grotesk'; font-weight:700; color:var(--col-primary); margin-bottom:20px; text-transform:uppercase; letter-spacing:1px; font-size:0.8rem;">Protocol Steps</div>
@@ -520,8 +520,8 @@
                 <i class="fa-solid fa-triangle-exclamation"></i> <span id="alertMsg">Please complete all mandatory fields.</span>
             </div>
 
-            <form id="projectForm" onsubmit="return false;">
-                
+            <form id="projectForm" action="submit_project.php" method="POST" enctype="multipart/form-data">
+
                 <div id="stepContainer" class="fade-in"></div>
 
                 <div class="form-footer">
@@ -540,11 +540,11 @@
             <a href="MainPage.html" class="nav-logo"><span>PRΛN</span></a>
             <br><br>
           <p style="color:var(--text-muted); line-height:1.6; font-size:0.95rem; max-width:300px;">
-            The world's first transparent, blockchain-verified ecological ledger. 
+            The world's first transparent, blockchain-verified ecological ledger.
             Connecting capital to ground-truth data.
           </p>
         </div>
-        
+
         <div class="footer-col">
           <h4 class="footer-heading">Platform</h4>
           <ul class="footer-links">
@@ -566,7 +566,7 @@
           <ul class="footer-links">
             <li><a href="#">Privacy Policy</a></li>
             <li><a href="#">Terms of Service</a></li>
-            <li><a href="#">Compliance</a></li>
+            <li><a href="../../Compliance.html">Compliance</a></li>
           </ul>
         </div>
       </div>
@@ -584,7 +584,7 @@
      */
     const App = {
         // TESTING MODE FLAG: Set to true to bypass strict validation blocking during dev/testing.
-        TESTING_MODE: true,
+        TESTING_MODE: false,
 
         state: {
             step: 1,
@@ -640,7 +640,7 @@
                     survivalPlan: "",
                     communityParticipation: "",
                     inventory: [
-                        { species: 'Teak', count: 0, age: 1, condition: 'Healthy', nativity: 'Native', zone: '' } 
+                        { species: 'Teak', count: 0, age: 1, condition: 'Healthy', nativity: 'Native', zone: '' }
                     ]
                 },
                 files: {
@@ -657,7 +657,7 @@
                 }
             }
         },
-        
+
         user: null,
 
         steps: [
@@ -706,7 +706,7 @@
             if (this.state.step < 5) {
                 const btn = document.getElementById('btnNext');
                 btn.innerHTML = 'Saving...';
-                
+
                 setTimeout(() => {
                     this.state.step++;
                     this.renderStepper();
@@ -767,7 +767,7 @@
                 check(d.identity.contactEmail, "Email");
                 check(d.identity.contactPhone, "Phone");
                 check(d.identity.projectStartDate, "Project Start Date");
-            } 
+            }
             else if (this.state.step === 2) {
                 check(d.location.landTenure, "Land Tenure");
                 if (d.location.areaHectares <= 0) { isValid = false; missing.push("Area (>0)"); }
@@ -784,11 +784,11 @@
                 const reqDocs = this.getRequiredDocuments();
                 if (!d.files.visual.matureTree) missing.push("Mature Tree Close-up (Visual)");
                 if (!d.files.visual.activityPhoto) missing.push("On-Ground Activity (Visual)");
-                
+
                 reqDocs.forEach(doc => {
                     if (!d.files.docs[doc.key]) missing.push(doc.label);
                 });
-                
+
                 if (missing.length > 0) isValid = false;
             }
 
@@ -853,9 +853,9 @@
                     <span class="step-label">${s.label}</span>
                 </div>
             `).join('');
-            
+
             document.getElementById('btnPrev').style.visibility = this.state.step === 1 ? 'hidden' : 'visible';
-            
+
             const btnNext = document.getElementById('btnNext');
             if (this.state.step === 5) {
                 btnNext.innerHTML = 'Submit Protocol';
@@ -867,7 +867,7 @@
         renderForm() {
             const container = document.getElementById('stepContainer');
             container.classList.remove('fade-in');
-            void container.offsetWidth; 
+            void container.offsetWidth;
             container.classList.add('fade-in');
 
             let html = '';
@@ -920,7 +920,7 @@
                             </select>
                         </div>
                     </div>
-                    
+
                     <div class="input-row">
                          <div class="field">
                             <label>Plantation Status</label>
@@ -973,7 +973,7 @@
                             <input type="number" value="${d.identity.projectDuration}" oninput="App.bind('identity.projectDuration', this.value)" placeholder="e.g. 20">
                         </div>
                     </div>
-                    
+
                     <div class="input-row">
                          <div class="field">
                             <label>Crediting Period Start</label>
@@ -989,7 +989,7 @@
                         <label>Project Objective / Overview</label>
                         <textarea placeholder="Briefly describe the objective..." rows="2" oninput="App.bind('identity.objective', this.value)">${d.identity.objective}</textarea>
                     </div>
-                    
+
                     <div class="field full-span" style="margin-bottom:16px;">
                         <label>Community / Beneficiary Impact Note</label>
                         <textarea placeholder="Details on local community benefits..." rows="2" oninput="App.bind('identity.communityImpact', this.value)">${d.identity.communityImpact}</textarea>
@@ -1017,7 +1017,7 @@
                             <label>Land Tenure / Ownership Status <span class="req">*</span></label>
                             <select onchange="App.bind('location.landTenure', this.value)">
                                 <option value="">Select Tenure</option>
-                                ${['Government', 'Community', 'Private', 'NGO', 'Leasehold', 'Forest Department', 'Other'].map(opt => 
+                                ${['Government', 'Community', 'Private', 'NGO', 'Leasehold', 'Forest Department', 'Other'].map(opt =>
                                     `<option value="${opt}" ${d.location.landTenure === opt ? 'selected' : ''}>${opt}</option>`
                                 ).join('')}
                             </select>
@@ -1228,7 +1228,7 @@
             else if (this.state.step === 4) {
                 const reqDocs = this.getRequiredDocuments();
                 const reqDocKeys = reqDocs.map(r => r.key);
-                
+
                 const optionalDocs = this.getOptionalDocuments();
 
                 const renderDocs = (list, requiredKeys) => {
@@ -1244,7 +1244,7 @@
                         <h1 class="form-title">Digital Evidence</h1>
                         <p class="form-sub">Upload spatial data, visual proofs, and registry documents.</p>
                     </div>
-                    
+
                     <h3 style="font-family:'Space Grotesk'; margin-bottom:16px; color:var(--col-primary);">Section A. Visual Evidence</h3>
                     <div class="evidence-grid">
                         ${this.renderVisualDropzone('prePlantation', 'Pre-Plantation Photo', '🏜️', false)}
@@ -1252,7 +1252,7 @@
                         ${this.renderVisualDropzone('matureTree', 'Mature Tree Close-up', '🌳', true)}
                         ${this.renderVisualDropzone('activityPhoto', 'On-Ground Activity', '👷', true)}
                     </div>
-                    
+
                     ${this.renderPlantationGallery()}
 
                     <h3 style="font-family:'Space Grotesk'; margin:40px 0 16px; color:var(--col-primary);">Section C. Core Project Documents <span class="req">*</span></h3>
@@ -1273,12 +1273,12 @@
             else if (this.state.step === 5) {
                 const total = this.getTotalTrees();
                 const estCarb = (total * 0.025).toFixed(2);
-                
+
                 // Checklist Silent Validation
                 const isIdValid = !!(d.identity.projectName && d.identity.developerOrg && d.identity.projectStartDate);
                 const isLocValid = !!(d.location.landTenure && d.location.areaHectares > 0 && d.location.latitude && d.location.fullSiteAddress);
                 const isBioValid = !!(d.bio.inventory && d.bio.inventory.length > 0 && d.bio.inventory[0].species);
-                
+
                 let isDocsValid = !!(d.files.visual.matureTree && d.files.visual.activityPhoto);
                 this.getRequiredDocuments().forEach(doc => { if(!d.files.docs[doc.key]) isDocsValid = false; });
 
@@ -1291,7 +1291,7 @@
                     </div>
 
                     <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:16px; padding:30px; margin-bottom:30px;">
-                        
+
                         <div class="review-section">
                             <h3>1. Project Identity Summary</h3>
                             <div class="review-grid">
@@ -1329,7 +1329,7 @@
                                 <div class="review-item full-span"><span class="review-lbl">Ecological Planning</span><span class="review-val">Safeguards: ${d.bio.safeguards ? 'Yes' : 'No'} | Survival Plan: ${d.bio.survivalPlan ? 'Yes' : 'No'}</span></div>
                             </div>
                         </div>
-                        
+
                         <div class="review-section">
                             <h3>4. Digital Evidence Summary</h3>
                             <div class="review-grid">
@@ -1369,7 +1369,7 @@
 
                     <div class="field full-span" style="margin-top: 16px;">
                         <label class="custom-checkbox-wrapper">
-                             <input type="checkbox" id="termsConsent" class="custom-checkbox" onchange="App.checkFinalForm()">
+                             <input type="checkbox" id="termsConsent" name="termsConsent" class="custom-checkbox" onchange="App.checkFinalForm()">
                             <span style="font-size:0.95rem; line-height:1.5; color:var(--text-body); font-weight: 500; margin-top:2px;">
                                 I certify that the registry data and documents provided are accurate. I understand falsifying geo-data or baseline metrics will result in immediate protocol suspension.
                             </span>
@@ -1402,23 +1402,23 @@
         renderInventoryRows() {
             const tbody = document.getElementById('inventoryBody');
             if(!tbody) return;
-            
+
             const standardSpecies = ['Teak', 'Neem', 'Bamboo', 'Mango', 'Sheesham'];
 
             tbody.innerHTML = this.state.data.bio.inventory.map((item, index) => {
                 const isYoung = item.age < 0.5;
                 const warnClass = isYoung ? 'inp-warning' : '';
                 const warnText = isYoung ? `<span class="txt-warning">⚠️ Too young</span>` : '';
-                
+
                 const isCustom = !standardSpecies.includes(item.species);
-                const options = standardSpecies.map(s => 
+                const options = standardSpecies.map(s =>
                     `<option value="${s}" ${s === item.species ? 'selected' : ''}>${s}</option>`
                 ).join('');
 
                 let speciesInputHtml = isCustom ? `
                         <div class="wrapper-inline-species">
-                            <input type="text" class="inp-inline-species" placeholder="Type species..." 
-                                value="${item.species}" 
+                            <input type="text" class="inp-inline-species" placeholder="Type species..."
+                                value="${item.species}"
                                 oninput="App.updateInventory(${index}, 'species', this.value)" autofocus>
                             <button type="button" class="btn-reset-species" onclick="App.resetSpecies(${index})" title="Back">×</button>
                         </div>
@@ -1461,7 +1461,7 @@
                     </td>
                 </tr>
             `}).join('');
-            
+
             this.updateFooterStats();
         },
 
@@ -1476,7 +1476,7 @@
         updateInventory(index, field, value) {
             if (field === 'count' || field === 'age') value = parseFloat(value) || 0;
             this.state.data.bio.inventory[index][field] = value;
-            if(field === 'age') { this.renderInventoryRows(); } 
+            if(field === 'age') { this.renderInventoryRows(); }
             else { this.updateFooterStats(); this.updateSidebar(this.getTotalTrees()); }
         },
         updateFooterStats() {
@@ -1517,7 +1517,7 @@
         },
         buildDropzoneHtml(type, key, label, icon, file, reqHtml) {
             let content = `
-                <input type="file" onchange="App.handleFileSelect(this, '${type}', '${key}')">
+                <input type="file" name="${key}" onchange="App.handleFileSelect(this, '${type}', '${key}')">
                 <span class="zone-icon" style="font-size:1.5rem;">${icon}</span>
                 <span class="zone-text">${label} ${reqHtml}</span>
             `;
@@ -1526,7 +1526,7 @@
                 zoneStyle += 'background: #ECFDF5; border-color: var(--col-accent);';
                 content += `
                     <div class="file-pill" title="${file.name}">
-                        <span>${file.name}</span> 
+                        <span>${file.name}</span>
                         <span class="remove-file" onclick="App.removeFile(event, '${type}', '${key}')">×</span>
                     </div>
                 `;
@@ -1541,7 +1541,7 @@
             }
         },
         removeFile(e, type, key) {
-            e.stopPropagation(); 
+            e.stopPropagation();
             this.state.data.files[type][key] = null;
             this.renderForm();
         },
@@ -1550,13 +1550,13 @@
         renderPlantationGallery() {
             const gallery = this.state.data.files.galleryMedia;
             const maxFiles = 15;
-            
+
             let galleryHtml = '';
 
             if (!gallery || gallery.length === 0) {
                 galleryHtml = `
                     <div class="file-dropzone" style="grid-column: 1 / -1; padding: 40px; margin: 16px 0 32px 0; border-width: 2px;" onclick="document.getElementById('galleryInput').click()">
-                        <input type="file" id="galleryInput" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
+                        <input type="file" id="galleryInput" name="galleryInput" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
                         <span class="zone-icon" style="font-size:2.5rem; margin-bottom:16px; color:var(--col-primary);"><i class="fa-regular fa-images"></i></span>
                         <span class="zone-text" style="font-size:1.1rem;">Project Media Gallery</span>
                         <span class="zone-sub" style="font-size:0.95rem;">Upload all tree plantation photos & videos</span>
@@ -1568,7 +1568,7 @@
                 const currentMedia = gallery[currentIndex];
                 const isVideo = currentMedia.type === 'video';
 
-                const previewHtml = isVideo 
+                const previewHtml = isVideo
                     ? `<video src="${currentMedia.preview}" controls style="width:100%; height:100%; object-fit:contain;"></video>`
                     : `<img src="${currentMedia.preview}" style="width:100%; height:100%; object-fit:contain;">`;
 
@@ -1579,21 +1579,21 @@
                             <div class="sc-subtitle" style="font-weight:600;">${gallery.length} / ${maxFiles} items</div>
                         </div>
                         <div class="sc-body" style="position:relative; text-align:center; padding: 24px;">
-                            
+
                             <div class="gallery-preview-wrapper">
                                 ${previewHtml}
                             </div>
-                            
+
                             ${gallery.length > 1 ? `
                                 <button type="button" class="gallery-nav-btn left" onclick="App.prevGalleryItem(event)" title="Previous"><i class="fa-solid fa-chevron-left"></i></button>
                                 <button type="button" class="gallery-nav-btn right" onclick="App.nextGalleryItem(event)" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
                             ` : ''}
-                            
+
                             <div class="gallery-controls-wrapper">
                                 <button type="button" class="btn-gallery-remove" onclick="App.removeGalleryItem(${currentIndex})">
                                     <i class="fa-solid fa-trash-can"></i> Remove
                                 </button>
-                                
+
                                 <div style="font-size:0.95rem; font-weight:700; color:var(--text-main); flex-grow: 1;">
                                     ${currentIndex + 1} of ${gallery.length}
                                 </div>
@@ -1603,7 +1603,7 @@
                                         <button type="button" class="btn-gallery-add" onclick="document.getElementById('galleryInputMore').click()">
                                             <i class="fa-solid fa-cloud-arrow-up"></i> Add Another
                                         </button>
-                                        <input type="file" id="galleryInputMore" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
+                                        <input type="file" id="galleryInputMore" name="galleryInputMore" multiple accept="image/*,video/mp4,video/quicktime,video/webm" onchange="App.handleGalleryUpload(this)" style="display:none;">
                                     </div>
                                 ` : `
                                     <span style="font-size:0.85rem; color:#F59E0B; font-weight:600; padding:8px 16px; background: #FFFBEB; border-radius: 50px; border: 1px solid #FDE68A;">Maximum 15 files reached</span>
@@ -1634,10 +1634,10 @@
 
             files.forEach(file => {
                 if (gallery.length >= maxFiles) return;
-                
+
                 const isImage = file.type.startsWith('image/');
                 const isVideo = file.type.startsWith('video/');
-                
+
                 if (isImage || isVideo) {
                     gallery.push({
                         id: 'gal_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
@@ -1654,15 +1654,15 @@
             });
 
             if (added > 0) {
-                this.state.galleryIndex = gallery.length - 1; 
-                this.renderForm(); 
+                this.state.galleryIndex = gallery.length - 1;
+                this.renderForm();
             }
         },
 
         removeGalleryItem(index) {
             const gallery = this.state.data.files.galleryMedia;
             if (index >= 0 && index < gallery.length) {
-                URL.revokeObjectURL(gallery[index].preview); 
+                URL.revokeObjectURL(gallery[index].preview);
                 gallery.splice(index, 1);
                 if (this.state.galleryIndex >= gallery.length) {
                     this.state.galleryIndex = Math.max(0, gallery.length - 1);
@@ -1694,7 +1694,7 @@
             const d = this.state.data;
             const totalTrees = this.getTotalTrees();
             const estImpact = totalTrees * 0.025;
-            
+
             const reqDocs = this.getRequiredDocuments();
             const optionalDocs = this.getOptionalDocuments();
             const docsUploaded = reqDocs.filter(doc => d.files.docs[doc.key]).length;
@@ -1756,7 +1756,7 @@
             };
 
             const projectId = 'FR-' + Math.floor(Math.random() * 10000 + 1000);
-            
+
             return {
                 id: projectId,
                 type: "tree",
@@ -1774,8 +1774,8 @@
                 metrics: metrics,
                 buyerSummary: buyerSummary,
                 sellerDetails: {
-                    fullFormSnapshot: JSON.parse(JSON.stringify(d)), 
-                    rawFiles: d.files, 
+                    fullFormSnapshot: JSON.parse(JSON.stringify(d)),
+                    rawFiles: d.files,
                     checklist: {
                         identityComplete: !!(d.identity.projectName && d.identity.developerOrg && d.identity.projectStartDate),
                         locationComplete: !!(d.location.landTenure && d.location.areaHectares > 0 && d.location.latitude && d.location.fullSiteAddress),
@@ -1791,54 +1791,63 @@
 
         submit() {
             const btn = document.getElementById('btnNext');
-            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Minting Registry...';
-            btn.style.opacity = '0.7';
-            btn.disabled = true;
-            
-            const finalPayload = this.buildProjectPayload();
+            if(btn) {
+                btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Submitting...';
+                btn.style.opacity = '0.7';
+                btn.disabled = true;
+            }
 
-            setTimeout(() => {
-                const currentProjects = JSON.parse(localStorage.getItem('blueCredProjects') || '[]');
-                currentProjects.unshift(finalPayload);
-                localStorage.setItem('blueCredProjects', JSON.stringify(currentProjects));
-                
-                localStorage.setItem("projectViewContext", "seller");
-                localStorage.setItem("activeProjectId", finalPayload.id);
+            // Inject protocol data JSON
+            let hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'protocol_data';
+            hiddenInput.value = JSON.stringify(this.state.data);
+            document.getElementById('projectForm').appendChild(hiddenInput);
 
-                const sidebar = document.querySelector('.sidebar-sticky');
-                const shell = document.querySelector('.app-shell');
-                const formFooter = document.querySelector('.form-footer');
+            // Inject protocol type
+            let typeInput = document.createElement('input');
+            typeInput.type = 'hidden';
+            typeInput.name = 'protocol_type';
+            typeInput.value = 'TREE';
+            document.getElementById('projectForm').appendChild(typeInput);
 
-                if(sidebar) sidebar.style.display = 'none';
-                if(shell) shell.classList.add('full-width');
-                if(formFooter) formFooter.style.display = 'none';
+            document.getElementById('projectForm').submit();
+        }
+    };
 
-                const container = document.getElementById('stepContainer');
+
+        // Handle success redirect
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('success') === '1') {
+            const sidebar = document.querySelector('.sidebar-sticky');
+            const shell = document.querySelector('.app-shell');
+            const formFooter = document.querySelector('.form-footer');
+
+            if(sidebar) sidebar.style.display = 'none';
+            if(shell) shell.classList.add('full-width');
+            if(formFooter) formFooter.style.display = 'none';
+
+            const container = document.getElementById('stepContainer');
+            if(container) {
                 container.innerHTML = `
                     <div style="text-align:center; padding:100px 20px; animation:fadeIn 0.8s; min-height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:center;">
-                        <div style="width:80px; height:80px; background:#DCFCE7; color:#16A34A; border-radius:50%; font-size:40px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
+                        <div style="width:80px; height:80px; background:#DBEAFE; color:#2563EB; border-radius:50%; font-size:40px; display:flex; align-items:center; justify-content:center; margin-bottom:24px;">
                             <i class="fa-solid fa-check"></i>
                         </div>
-                        <h1 class="form-title" style="margin-bottom:12px;">Protocol Submitted</h1>
-                        <p class="form-sub" style="max-width:550px;">Your Forestry Project data has been locked and submitted for registry validation.</p>
-                        
+                        <h1 class="form-title" style="margin-bottom:12px;">Project Submitted</h1>
+                        <p class="form-sub" style="max-width:500px;">Your project has been queued for verification.</p>
                         <p style="margin-top:40px; color:var(--text-muted); font-size:0.9rem;">
                             <i class="fa-solid fa-spinner fa-spin"></i> Redirecting to Dashboard...
                         </p>
                     </div>
                 `;
-
-                this.scrollToStepTop();
-
                 setTimeout(() => {
-                    window.location.href = 'dashngo.html';
-                }, 2000);
-
-            }, 1500);
+                    window.location.href = 'dashngo.php';
+                }, 3000);
+            }
         }
-    };
 
-    App.init();
+    if (urlParams.get('success') !== '1') App.init();
 </script>
    <script>
 document.addEventListener("keydown", function(e) {

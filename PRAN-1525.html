@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wind Power Project In Gujarat | PRΛN Marketplace</title>
+    <title>Project PRAN-1525 | PRΛN Marketplace</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 
     <style>
@@ -16,13 +16,13 @@
            0. PRAN DESIGN SYSTEM & VARIABLES
            ========================================= */
         :root {
-            --bg-base: #F4F7F5; 
+            --bg-base: #F4F7F5;
             --bg-accent: #FFFFFF;
-            --brand-primary: #14532D; 
-            --brand-vibrant: #22C55E; 
-            --brand-soft: #F0FDF4;    
-            --text-body: #475569;     
-            --text-heading: #0F172A;  
+            --brand-primary: #14532D;
+            --brand-vibrant: #22C55E;
+            --brand-soft: #F0FDF4;
+            --text-body: #475569;
+            --text-heading: #0F172A;
             --glass-surface: rgba(255, 255, 255, 0.7);
             --glass-border: rgba(20, 83, 45, 0.08);
             --border-light: #E2E8F0;
@@ -31,10 +31,10 @@
             --nav-height: 80px;
         }
 
-        body { 
-            background: var(--bg-base); 
-            color: var(--text-body); 
-            font-family: var(--font-body); 
+        body {
+            background: var(--bg-base);
+            color: var(--text-body);
+            font-family: var(--font-body);
             line-height: 1.6;
             margin: 0; padding: 0;
             overflow-x: hidden;
@@ -55,7 +55,7 @@
         }
         .nav-logo { display: flex; align-items: center; text-decoration: none; }
         .nav-logo svg { height: 68px; width: auto; object-fit: contain; }
-        
+
         .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; margin:0; padding:0; }
         .nav-link { color: var(--text-heading); text-decoration: none; font-size: 0.95rem; font-weight: 500; transition: 0.3s; font-family: var(--font-body);}
         .nav-link:hover { color: var(--brand-vibrant); }
@@ -79,7 +79,7 @@
             min-height: 500px;
             margin-top: var(--nav-height);
         }
-        
+
         #hero-map {
             position: absolute;
             top: 0; left: 0; right: 0; bottom: 0;
@@ -215,7 +215,7 @@
             border: 2px solid transparent;
         }
 
-        .thumbnail-wrapper.active .thumbnail-img, 
+        .thumbnail-wrapper.active .thumbnail-img,
         .thumbnail-wrapper:hover .thumbnail-img {
             opacity: 1;
         }
@@ -264,7 +264,7 @@
             margin-bottom: 12px;
             font-size: 1.05rem;
         }
-        
+
         .content-prose ul li::before {
             content: "•";
             position: absolute;
@@ -375,7 +375,7 @@
         .cta-content h2 { font-family: var(--font-display); font-size: 3rem; margin: 0 0 20px 0; }
         .cta-content p { font-size: 1.2rem; color: rgba(255,255,255,0.9); margin: 0 0 40px 0; }
         .cta-buttons { display: flex; justify-content: center; gap: 20px; }
-        
+
         .btn-white {
             background: #ffffff; color: var(--brand-primary); padding: 16px 32px;
             border-radius: 100px; font-weight: 600; text-decoration: none; font-size: 1.1rem; transition: 0.3s;
@@ -392,7 +392,7 @@
            ========================================= */
         .related-section { padding: 80px 5%; max-width: 1440px; margin: 0 auto; }
         .mp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-        
+
         .project-card {
             width: 100%; min-height: 520px; background: #FFFFFF; border: 1px solid #E5E7EB; border-radius: 16px;
             display: flex; flex-direction: column; transition: all 0.3s ease;
@@ -542,7 +542,7 @@
             <li><a href="index.html#participants" class="nav-link">About</a></li>
             <li><a href="index.html#how-section" class="nav-link">How It Works</a></li>
             <li><a href="index.html#section12" class="nav-link">Insights</a></li>
-            <li><a href="contact.html" class="btn-green">Contact us</a></li>
+            <li><a href="BuyRequest.php?project=PRAN-1525" class="btn-green">Contact us</a></li>
         </ul>
     </nav>
 
@@ -555,36 +555,36 @@
                     <span class="hero-badge">PRAN-VCS-1525</span>
                     <span class="hero-badge">India</span>
                     <span class="hero-badge">Renewable Energy</span>
-                    
+
                 </div>
             </div>
         </div>
     </header>
 
     <main class="pdp-container">
-        
+
         <div class="left-column">
-            
+
             <div class="gallery-container">
                 <img id="main-display-img" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGbrCaSUoh2d9GQWR5eR49GossHil4Hz9Tc5KZJ3snzQ&s=10" alt="Wind Power Project In Gujarat" class="main-image">
-                
+
                 <div class="thumbnail-row">
                     <div class="thumbnail-wrapper active" onclick="changeImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGbrCaSUoh2d9GQWR5eR49GossHil4Hz9Tc5KZJ3snzQ&s=10', this)">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGbrCaSUoh2d9GQWR5eR49GossHil4Hz9Tc5KZJ3snzQ&s=10" alt="Project Overview" class="thumbnail-img">
-                        
+
                     </div>
                     <div class="thumbnail-wrapper" onclick="changeImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxNyi6xUGeFS0X9_tZP6OCrEQ0rAKtEdNeDdSfrwKJ7w&s=10', this)">
                         <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxNyi6xUGeFS0X9_tZP6OCrEQ0rAKtEdNeDdSfrwKJ7w&s=10" alt="Wind Turbines" class="thumbnail-img">
-                        
+
                     </div>
-                    
-                   
+
+
                 </div>
             </div>
 
             <div class="premium-card description-card content-prose">
                 <h2 class="card-heading">Project Description</h2>
-                
+
                 <p>Serum Institute of India Ltd. (SIIL) Wind Power Project in Maharashtra</p>
                 <p>Serum Institute of India Ltd. (SIIL) is taking action to reduce GHG emissions by implementing a wind power project in Maharashtra, India. SIIL is efficient in utilizing the available wind energy to generate electricity and reduce the carbon footprint.</p>
                 <h3>Key Highlights</h3>
@@ -602,10 +602,10 @@
         </div>
 
         <div class="right-column">
-            
+
             <div class="premium-card listing-card">
                 <div class="price-huge">$0.98 <span style="font-size: 1rem; color: #64748B; font-weight: 500;">/ tonne</span></div>
-                
+
                 <div class="listing-meta">
                     <div class="meta-col">
                         <span class="meta-label">Available</span>
@@ -624,7 +624,7 @@
                     </div>
                 </div>
 
-               
+
 
                 <button class="btn-green btn-full">BUY NOW</button>
             </div>
@@ -651,14 +651,14 @@
                     <img src="sdg/8.jpg" alt="SDG 8 - Decent Work and Economic Growth" class="sdg-icon" title="Decent Work and Economic Growth">
                     <img src="sdg/9.png" alt="SDG 9 - Industry, Innovation and Infrastructure" class="sdg-icon" title="Industry, Innovation and Infrastructure">
                     <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRdTErxFQyDwL3oy3rsmDNNNHbPycr5WD0Jh1dDmMxx_g&s=10" alt="SDG 9 - Industry, Innovation and Infrastructure" class="sdg-icon" title="Industry, Innovation and Infrastructure">
-                    
+
                 </div>
                 <a href="https://sdgs.un.org/goals"  target="_blank" style="display: inline-block; margin-top: 16px; font-size: 0.9rem; color: var(--brand-primary); text-decoration: underline; font-weight: 500;">Learn more about the UN's SDGs</a>
             </div>
 
             <div class="premium-card stats-card">
                 <h3 class="card-heading">Project Statistics</h3>
-                
+
                 <div class="stat-row">
                     <div class="stat-header">
                         <span class="stat-label">Total Retirements</span>
@@ -679,25 +679,25 @@
                     </div>
                 </div>
 
-                
+
             </div>
 
-            
+
             </div>
 
         </div>
     </main>
 
-   
-    
+
+
 
     <section class="cta-section">
         <div class="cta-content">
             <h2>Ready To Support Verified Climate Action?</h2>
             <p>Purchase verified carbon credits from the Gujarat Wind Power Project and contribute directly to measurable environmental impact.</p>
             <div class="cta-buttons">
-                <a href="contact.html" class="btn-white">Buy Carbon Credits</a>
-                
+                <a href="BuyRequest.php?project=PRAN-1525" class="btn-white">Buy Carbon Credits</a>
+
             </div>
         </div>
     </section>
@@ -705,7 +705,7 @@
     <section class="related-section">
         <h2 class="card-heading" style="font-size: 2rem; margin-bottom: 40px;">Related Projects</h2>
         <div class="mp-grid">
-            
+
             <div class="project-card">
                 <img src="https://d382rz2cea0pah.cloudfront.net/wp-content/uploads/2025/05/Sulzon-and-Integrum-Bag-BPCLs-100-MW-Wind-Projects.jpg" alt="Wind Farm" class="card-image">
                 <div class="card-content">
@@ -721,7 +721,7 @@
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-08.jpg" alt="SDG 8" class="sdg-img">
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-09.jpg" alt="SDG 9" class="sdg-img">
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="SDG 13" class="sdg-img">
-                  
+
                     </div>
                     <div class="card-footer">
                         <a href="PRAN-1190.html" class="btn-view">View Full Project &rarr;</a>
@@ -746,7 +746,7 @@
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-12.jpg" alt="SDG 12" class="sdg-img">
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-13.jpg" alt="SDG 13" class="sdg-img">
                         <img src="https://sdgs.un.org/sites/default/files/goals/E_SDG_Icons-17.jpg" alt="SDG 17" class="sdg-img">
-                    
+
                     </div>
                     <div class="card-footer">
                         <a href="PRAN-929.html" class="btn-view">View Full Project &rarr;</a>
@@ -798,7 +798,7 @@
                 </a>
                 <p>Advancing the global Net-Zero transition through verified, transparent, and high-integrity carbon credits.</p>
             </div>
-            
+
             <div class="footer-nav">
                 <h4>Marketplace</h4>
                 <ul>
@@ -811,18 +811,18 @@
             <div class="footer-nav">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="contact.html">Contact Us</a></li>
+                    <li><a href="BuyRequest.php?project=PRAN-1525">Contact Us</a></li>
                     <li><a href="#">Privacy Policy</a></li>
                     <li><a href="#">Terms of Service</a></li>
                 </ul>
             </div>
         </div>
-        
+
          <div class="footer-bottom">
             <span>&copy; 2026 PRΛN. All rights reserved.</span>
             <div class="footer-socials" aria-label="PRAN social media links">
-        
-          
+
+
          <a href="https://www.linkedin.com/company/pranapp/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="linkdin">
           <svg width="26" height="26" fill="var(--col-accent)" viewBox="0 0 24 24">
             <path
@@ -837,7 +837,7 @@
           </svg>
         </a>
 
-        
+
     </div>
     </div>
     </footer>
@@ -847,10 +847,10 @@
         // Gallery Image Swap
         function changeImage(src, element) {
             document.getElementById('main-display-img').src = src;
-            
+
             // Remove active class from all
             document.querySelectorAll('.thumbnail-wrapper').forEach(el => el.classList.remove('active'));
-            
+
             // Add active class to clicked
             element.classList.add('active');
         }
